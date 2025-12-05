@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communauté NIRD | L'Éveil Numérique</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chapters.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header>
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-leaf logo-icon"></i>
+                    <h1>NIRD - Communauté</h1>
+                </a>
+            </div>
+            <p class="tagline">Ensemble, nous changeons le numérique éducatif</p>
+            
+            <!-- Barre de progression globale -->
+            <div class="global-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="globalProgressFill"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="progressPercentage">0%</span>
+                    <span>• Grade: <span id="userRank">Apprenti Éconumérique</span></span>
+                    <span>• Graines: <span id="seedCount">0</span> <i class="fas fa-seedling"></i></span>
+                </div>
+            </div>
+            
+            <!-- Navigation principale -->
+            <nav class="main-nav">
+                <a href="index.html" class="nav-btn">
+                    <i class="fas fa-home"></i> Accueil
+                </a>
+                <a href="chapitre1.html" class="nav-btn" id="chap1Btn">
+                    <i class="fas fa-bolt"></i> Chapitre 1
+                </a>
+                <a href="chapitre2.html" class="nav-btn locked" id="chap2Btn">
+                    <i class="fas fa-tools"></i> Chapitre 2
+                </a>
+                <a href="chapitre3.html" class="nav-btn locked" id="chap3Btn">
+                    <i class="fas fa-map"></i> Chapitre 3
+                </a>
+                <a href="chapitre4.html" class="nav-btn locked" id="chap4Btn">
+                    <i class="fas fa-users"></i> Chapitre 4
+                </a>
+                <a href="communaute.html" class="nav-btn active">
+                    <i class="fas fa-globe"></i> Communauté
+                </a>
+            </nav>
+        </header>
+
+        <!-- Contenu de la page communauté -->
+        <main class="chapter-content">
+            <h1 class="chapter-title">La Communauté NIRD</h1>
+            <p class="chapter-subtitle">Rejoins les résistants numériques qui transforment l'éducation</p>
+            
+            <!-- Statistiques communautaires -->
+            <div class="community-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <div class="stat-number" id="totalMembers">1,247</div>
+                    <div class="stat-label">Résistants actifs</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-school stat-icon"></i>
+                    <div class="stat-number" id="totalSchools">89</div>
+                    <div class="stat-label">Établissements engagés</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-seedling stat-icon"></i>
+                    <div class="stat-number" id="totalSeeds">52,410</div>
+                    <div class="stat-label">Graines plantées</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-server stat-icon"></i>
+                    <div class="stat-number" id="equipmentSaved">2,845</div>
+                    <div class="stat-label">Appareils sauvés</div>
+                </div>
+            </div>
+            
+            <!-- Carte des résistants -->
+            <div class="community-map">
+                <h2><i class="fas fa-map-marked-alt"></i> Carte des Résistants</h2>
+                <p>Découvre les établissements engagés dans la résistance numérique près de chez toi</p>
+                
+                <div class="map-container">
+                    <!-- Carte interactive simplifiée -->
+                    <div class="simplified-map">
+                        <div class="map-region" data-region="nord">
+                            <div class="map-pin" style="top: 30%; left: 40%;" data-school="Lycée du Numérique Vert" data-members="24"></div>
+                            <div class="map-pin" style="top: 50%; left: 35%;" data-school="Collège Éco-Tech" data-members="18"></div>
+                        </div>
+                        <div class="map-region" data-region="sud">
+                            <div class="map-pin" style="top: 70%; left: 45%;" data-school="Lycée des Communs Numériques" data-members="32"></div>
+                            <div class="map-pin" style="top: 60%; left: 55%;" data-school="École Primaire Libre" data-members="12"></div>
+                        </div>
+                        <div class="map-region" data-region="est">
+                            <div class="map-pin" style="top: 40%; left: 75%;" data-school="Collège Linux" data-members="27"></div>
+                        </div>
+                        <div class="map-region" data-region="ouest">
+                            <div class="map-pin" style="top: 45%; left: 20%;" data-school="Lycée de la Sobriété" data-members="21"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="map-info">
+                        <h3>Établissements engagés</h3>
+                        <div class="school-list" id="schoolList">
+                            <!-- Liste générée dynamiquement -->
+                        </div>
+                        <button class="action-btn" id="addSchoolBtn">
+                            <i class="fas fa-plus"></i> Ajouter mon établissement
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Forum des défis -->
+            <div class="community-challenges">
+                <h2><i class="fas fa-trophy"></i> Défis Communautaires</h2>
+                <p>Participe aux défis mensuels et gagne des graines bonus</p>
+                
+                <div class="challenges-grid">
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <span class="challenge-badge current">En cours</span>
+                            <h3>Mois du Reconditionnement</h3>
+                        </div>
+                        <p>Collecte et reconditionne le plus d'appareils dans ton établissement ce mois-ci.</p>
+                        <div class="challenge-stats">
+                            <span><i class="fas fa-users"></i> 124 participants</span>
+                            <span><i class="fas fa-seedling"></i> +50 graines bonus</span>
+                        </div>
+                        <button class="action-btn small" data-challenge="reconditionnement">
+                            <i class="fas fa-play"></i> Participer
+                        </button>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <span class="challenge-badge upcoming">À venir</span>
+                            <h3>Migration Linux Collective</h3>
+                        </div>
+                        <p>Migre une salle informatique entière vers Linux avec l'aide de la communauté.</p>
+                        <div class="challenge-stats">
+                            <span><i class="fas fa-users"></i> 87 inscrits</span>
+                            <span><i class="fas fa-seedling"></i> +100 graines bonus</span>
+                        </div>
+                        <button class="action-btn small disabled" data-challenge="linux">
+                            <i class="fas fa-clock"></i> Bientôt disponible
+                        </button>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <span class="challenge-badge completed">Terminé</span>
+                            <h3>Audit Énergétique</h3>
+                        </div>
+                        <p>Réalise un audit complet de la consommation numérique de ton établissement.</p>
+                        <div class="challenge-stats">
+                            <span><i class="fas fa-users"></i> 56 participants</span>
+                            <span><i class="fas fa-seedling"></i> +30 graines distribuées</span>
+                        </div>
+                        <button class="action-btn small secondary" data-challenge="audit">
+                            <i class="fas fa-eye"></i> Voir les résultats
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Galerie des projets -->
+            <div class="project-gallery">
+                <h2><i class="fas fa-images"></i> Galerie des Projets</h2>
+                <p>Découvre les réalisations concrètes de la communauté NIRD</p>
+                
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image" style="background-color: rgba(46, 204, 113, 0.2);">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3>Salle Linux au Collège Descartes</h3>
+                            <p>Migration de 25 postes vers Ubuntu. Économie: 1200€/an en licences.</p>
+                            <div class="project-author">
+                                <i class="fas fa-user"></i> Par Marie, prof de maths
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image" style="background-color: rgba(52, 152, 219, 0.2);">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3>Atelier Reconditionnement</h3>
+                            <p>15 ordinateurs remis en état par les élèves. 500kg de déchets évités.</p>
+                            <div class="project-author">
+                                <i class="fas fa-user"></i> Par le club éco-durable
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image" style="background-color: rgba(155, 89, 182, 0.2);">
+                            <i class="fas fa-solar-panel"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3>Serveur Alimenté au Solaire</h3>
+                            <p>Serveur pédagogique autonome grâce à des panneaux solaires.</p>
+                            <div class="project-author">
+                                <i class="fas fa-user"></i> Par les élèves de STI2D
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-submission">
+                    <h3>Partage ton projet !</h3>
+                    <p>Inspire d'autres résistants en partageant tes réalisations.</p>
+                    <button class="action-btn" id="shareProjectBtn">
+                        <i class="fas fa-share-alt"></i> Partager un projet
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Arbre communautaire -->
+            <div class="community-tree">
+                <h2><i class="fas fa-tree"></i> L'Arbre des Graines</h2>
+                <p>Chaque graine que tu gagnes contribue à faire grandir notre arbre communautaire</p>
+                
+                <div class="tree-container">
+                    <div class="tree-visualization" id="treeVisualization">
+                        <!-- L'arbre est généré dynamiquement en fonction des graines communautaires -->
+                        <div class="tree-trunk"></div>
+                        <div class="tree-branches"></div>
+                        <div class="tree-leaves"></div>
+                        <div class="tree-seeds" id="treeSeeds">
+                            <!-- Les graines sont ajoutées dynamiquement -->
+                        </div>
+                    </div>
+                    
+                    <div class="tree-stats">
+                        <h3>Notre impact collectif</h3>
+                        <ul>
+                            <li><i class="fas fa-bolt"></i> <strong id="energySaved">124,500</strong> kWh économisés</li>
+                            <li><i class="fas fa-euro-sign"></i> <strong id="moneySaved">87,150</strong> € d'économies</li>
+                            <li><i class="fas fa-recycle"></i> <strong id="wasteAvoided">14.2</strong> tonnes de déchets évités</li>
+                            <li><i class="fas fa-user-graduate"></i> <strong id="studentsTrained">2,450</strong> élèves sensibilisés</li>
+                        </ul>
+                        
+                        <div class="tree-level">
+                            <h4>Niveau de l'arbre: <span id="treeLevel">7</span></h4>
+                            <div class="level-bar">
+                                <div class="level-fill" id="levelFill" style="width: 65%;"></div>
+                            </div>
+                            <p>Prochain niveau: <span id="nextLevelSeeds">5,000</span> graines supplémentaires</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <div class="chapter-nav">
+                <a href="index.html" class="prev-chapter">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Retour à l'accueil</span>
+                </a>
+                
+                <div class="community-actions">
+                    <button class="action-btn secondary" id="inviteFriendBtn">
+                        <i class="fas fa-user-plus"></i> Inviter un ami
+                    </button>
+                    <button class="action-btn" id="exportDataBtn">
+                        <i class="fas fa-download"></i> Exporter mes données
+                    </button>
+                </div>
+                
+                <a href="chapitre3.html" class="next-chapter">
+    <span>Explorer davantage</span>
+    <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+        </main>
+
+        <!-- Pied de page -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>La Communauté NIRD</h4>
+                    <p>Ensemble, nous construisons un numérique éducatif libre, responsable et durable.</p>
+                    <p>Rejoins-nous sur les réseaux :</p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-mastodon"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Ressources Communautaires</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-book"></i> Wiki NIRD</a></li>
+                        <li><a href="#"><i class="fas fa-tools"></i> Forge des Communs</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-hands-helping"></i> Demander de l'aide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contribuer</h4>
+                    <p>Tu veux aider à faire grandir la communauté NIRD ?</p>
+                    <button class="action-btn small" id="contributeBtn">
+                        <i class="fas fa-heart"></i> Devenir contributeur
+                    </button>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 NIRD - L'Éveil Numérique | Communauté de résistants numériques</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/progression.js"></script>
+    <script>
+        // Script spécifique à la page communauté
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser la progression
+            loadProgression();
+            
+            // Variables
+            let communitySeeds = 52410;
+            let treeLevel = 7;
+            
+            // Fonction pour mettre à jour l'arbre
+            function updateTree() {
+                // Calculer le niveau de l'arbre basé sur les graines communautaires
+                treeLevel = Math.floor(communitySeeds / 7500) + 1;
+                document.getElementById('treeLevel').textContent = treeLevel;
+                
+                // Calculer la progression vers le prochain niveau
+                const seedsForNextLevel = treeLevel * 7500;
+                const seedsInCurrentLevel = communitySeeds - ((treeLevel - 1) * 7500);
+                const progressPercentage = (seedsInCurrentLevel / 7500) * 100;
+                
+                document.getElementById('levelFill').style.width = `${progressPercentage}%`;
+                document.getElementById('nextLevelSeeds').textContent = (seedsForNextLevel - communitySeeds).toLocaleString();
+                
+                // Générer les feuilles de l'arbre
+                generateTreeLeaves();
+            }
+            
+            // Fonction pour générer les feuilles de l'arbre
+            function generateTreeLeaves() {
+                const leavesContainer = document.querySelector('.tree-leaves');
+                leavesContainer.innerHTML = '';
+                
+                // Nombre de feuilles proportionnel au niveau
+                const leafCount = treeLevel * 15;
+                
+                for (let i = 0; i < leafCount; i++) {
+                    const leaf = document.createElement('div');
+                    leaf.className = 'tree-leaf';
+                    leaf.style.left = `${Math.random() * 90 + 5}%`;
+                    leaf.style.top = `${Math.random() * 70 + 10}%`;
+                    leaf.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    leaf.style.backgroundColor = `hsl(${100 + Math.random() * 60}, 70%, ${40 + Math.random() * 20}%)`;
+                    leavesContainer.appendChild(leaf);
+                }
+            }
+            
+            // Fonction pour ajouter une école à la carte
+            function addSchoolToMap(name, region, members) {
+                const schoolList = document.getElementById('schoolList');
+                const schoolItem = document.createElement('div');
+                schoolItem.className = 'school-item';
+                schoolItem.innerHTML = `
+                    <div class="school-info">
+                        <h4>${name}</h4>
+                        <p><i class="fas fa-users"></i> ${members} résistants • <i class="fas fa-map-marker-alt"></i> ${region}</p>
+                    </div>
+                    <button class="contact-btn">
+                        <i class="fas fa-envelope"></i> Contacter
+                    </button>
+                `;
+                schoolList.appendChild(schoolItem);
+                
+                // Mettre à jour les statistiques
+                const totalSchools = document.getElementById('totalSchools');
+                totalSchools.textContent = parseInt(totalSchools.textContent) + 1;
+                
+                const totalMembers = document.getElementById('totalMembers');
+                totalMembers.textContent = (parseInt(totalMembers.textContent.replace(',', '')) + members).toLocaleString();
+            }
+            
+            // Fonction pour partager un projet
+            function shareProject() {
+                const projectName = prompt('Nom de ton projet :');
+                if (!projectName) return;
+                
+                const projectDescription = prompt('Description courte du projet :');
+                if (!projectDescription) return;
+                
+                // Ajouter des graines pour le partage
+                addSeeds(25);
+                
+                // Afficher un message de confirmation
+                alert('Merci pour ton partage ! Ton projet sera examiné par la communauté et apparaîtra bientôt dans la galerie. +25 graines !');
+            }
+            
+            // Fonction pour inviter un ami
+            function inviteFriend() {
+                const friendEmail = prompt('Email de ton ami(e) :');
+                if (!friendEmail) return;
+                
+                // Simuler l'envoi d'invitation
+                setTimeout(() => {
+                    addSeeds(10);
+                    alert(`Invitation envoyée à ${friendEmail} ! +10 graines pour avoir fait grandir la communauté.`);
+                }, 1000);
+            }
+            
+            // Fonction pour exporter les données
+            function exportData() {
+                const progression = getProgression();
+                const dataStr = JSON.stringify(progression, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                
+                const exportFileDefaultName = `nird-progression-${new Date().toISOString().split('T')[0]}.json`;
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+                
+                alert('Tes données de progression ont été exportées !');
+            }
+            
+            // Événements
+            document.getElementById('addSchoolBtn').addEventListener('click', function() {
+                const schoolName = prompt('Nom de ton établissement :');
+                if (!schoolName) return;
+                
+                const region = prompt('Région (ex: Île-de-France, Auvergne-Rhône-Alpes...) :');
+                if (!region) return;
+                
+                const members = parseInt(prompt('Nombre de résistants dans ton établissement :')) || 1;
+                
+                addSchoolToMap(schoolName, region, members);
+                addSeeds(15);
+                
+                alert(`Établissement "${schoolName}" ajouté à la carte ! +15 graines.`);
+            });
+            
+            document.getElementById('shareProjectBtn').addEventListener('click', shareProject);
+            document.getElementById('inviteFriendBtn').addEventListener('click', inviteFriend);
+            document.getElementById('exportDataBtn').addEventListener('click', exportData);
+            document.getElementById('contributeBtn').addEventListener('click', function() {
+                window.open('https://github.com', '_blank');
+            });
+            
+            // Gestion des boutons de défis
+            document.querySelectorAll('[data-challenge]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const challenge = this.dataset.challenge;
+                    
+                    if (this.classList.contains('disabled')) return;
+                    
+                    if (challenge === 'reconditionnement') {
+                        if (confirm('Veux-tu participer au défi "Mois du Reconditionnement" ?')) {
+                            addSeeds(20);
+                            alert('Inscription confirmée ! +20 graines. Consulte tes messages pour les instructions.');
+                        }
+                    }
+                });
+            });
+            
+            // Gestion des épingles sur la carte
+            document.querySelectorAll('.map-pin').forEach(pin => {
+                pin.addEventListener('click', function() {
+                    const school = this.dataset.school;
+                    const members = this.dataset.members;
+                    
+                    alert(`${school}\n${members} résistants actifs\n\nClique sur "Ajouter mon établissement" pour rejoindre la carte !`);
+                });
+            });
+            
+            // Initialiser la page
+            function initCommunityPage() {
+                // Mettre à jour l'arbre
+                updateTree();
+                
+                // Générer la liste des écoles
+                const schools = [
+                    { name: 'Lycée du Numérique Vert', region: 'Hauts-de-France', members: 24 },
+                    { name: 'Collège Éco-Tech', region: 'Normandie', members: 18 },
+                    { name: 'Lycée des Communs Numériques', region: 'Provence-Alpes-Côte d\'Azur', members: 32 },
+                    { name: 'École Primaire Libre', region: 'Occitanie', members: 12 },
+                    { name: 'Collège Linux', region: 'Grand Est', members: 27 },
+                    { name: 'Lycée de la Sobriété', region: 'Bretagne', members: 21 }
+                ];
+                
+                schools.forEach(school => {
+                    addSchoolToMap(school.name, school.region, school.members);
+                });
+                
+                // Simuler des mises à jour périodiques des statistiques
+                setInterval(() => {
+                    // Ajouter des graines communautaires aléatoires
+                    communitySeeds += Math.floor(Math.random() * 100) + 50;
+                    document.getElementById('totalSeeds').textContent = communitySeeds.toLocaleString();
+                    
+                    // Mettre à jour l'arbre
+                    updateTree();
+                }, 30000); // Toutes les 30 secondes
+            }
+            
+            // Charger la progression
+            function loadProgression() {
+                // Mettre à jour l'affichage avec les données locales
+                document.getElementById('seedCount').textContent = getSeedCount();
+                document.getElementById('userRank').textContent = getCurrentRank();
+                updateGlobalProgress();
+                
+                // Vérifier les chapitres débloqués
+                for (let i = 1; i <= 4; i++) {
+                    if (isChapterUnlocked(i)) {
+                        const btn = document.getElementById(`chap${i}Btn`);
+                        if (btn) btn.classList.remove('locked');
+                    }
+                }
+            }
+            
+            // Fonction pour mettre à jour la progression globale
+            function updateGlobalProgress() {
+                const progressFill = document.getElementById('globalProgressFill');
+                const progressPercentage = document.getElementById('progressPercentage');
+                
+                if (progressFill && progressPercentage) {
+                    const progress = calculateGlobalProgress();
+                    progressFill.style.width = `${progress}%`;
+                    progressPercentage.textContent = `${Math.round(progress)}%`;
+                }
+            }
+                        // Ajoute cette fonction pour débloquer le chapitre 3
+            
+            
+            // Démarrer l'initialisation
+            initCommunityPage();
+                        
+            
+        });
+    </script>
+    
+    <style>
+        /* Styles spécifiques à la page communauté */
+        .community-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--nird-green);
+            margin-bottom: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--nird-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--nird-gray);
+            font-size: 0.9rem;
+        }
+        
+        .community-map {
+            margin: 3rem 0;
+        }
+        
+        .map-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        @media (max-width: 900px) {
+            .map-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .simplified-map {
+            position: relative;
+            height: 400px;
+            background-color: rgba(26, 26, 46, 0.8);
+            border-radius: 10px;
+            border: 2px solid rgba(52, 152, 219, 0.3);
+            overflow: hidden;
+        }
+        
+        .map-region {
+            position: absolute;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        
+        .map-pin {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--nird-green);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .map-pin:hover {
+            transform: scale(1.5);
+            background-color: var(--nird-yellow);
+            box-shadow: 0 0 15px var(--nird-yellow);
+        }
+        
+        .map-pin::after {
+            content: attr(data-school);
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .map-pin:hover::after {
+            opacity: 1;
+        }
+        
+        .map-info {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        
+        .school-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+        
+        .school-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+        }
+        
+        .school-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .school-info p {
+            font-size: 0.8rem;
+            color: var(--nird-gray);
+        }
+        
+        .contact-btn {
+            background-color: rgba(52, 152, 219, 0.2);
+            color: var(--nird-blue);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-btn:hover {
+            background-color: rgba(52, 152, 219, 0.4);
+        }
+        
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .challenge-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .challenge-badge {
+            font-size: 0.7rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .challenge-badge.current {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--nird-green);
+        }
+        
+        .challenge-badge.upcoming {
+            background-color: rgba(241, 196, 15, 0.2);
+            color: var(--nird-yellow);
+        }
+        
+        .challenge-badge.completed {
+            background-color: rgba(149, 165, 166, 0.2);
+            color: var(--nird-gray);
+        }
+        
+        .challenge-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+        }
+        
+        .action-btn.small {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9rem;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .project-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project-image {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .project-image i {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .project-author {
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .project-submission {
+            text-align: center;
+            padding: 2rem;
+            background-color: rgba(46, 204, 113, 0.1);
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .community-tree {
+            margin: 3rem 0;
+        }
+        
+        .tree-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        @media (max-width: 900px) {
+            .tree-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .tree-visualization {
+            position: relative;
+            height: 400px;
+            background-color: rgba(26, 26, 46, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 200px;
+            background-color: #8B4513;
+        }
+        
+        .tree-branches {
+            position: absolute;
+            bottom: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 200px;
+            background-color: #228B22;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+        
+        .tree-leaf {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+        
+        .tree-stats {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        
+        .tree-stats ul {
+            list-style-type: none;
+            margin: 1.5rem 0;
+        }
+        
+        .tree-stats li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tree-stats strong {
+            color: var(--nird-green);
+            font-size: 1.2rem;
+        }
+        
+        .tree-level {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .level-bar {
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+        
+        .level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--nird-green), var(--nird-blue));
+            border-radius: 5px;
+        }
+        
+        .community-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            color: var(--nird-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-btn:hover {
+            background-color: var(--nird-green);
+            color: var(--nird-dark);
+            transform: translateY(-3px);
+        }
+        
+        .footer-section ul a {
+            color: var(--nird-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-section ul a:hover {
+            color: var(--nird-green);
+        }
+    </style>
+</body>
+</html>

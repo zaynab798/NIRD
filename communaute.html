@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chapitre 5 — Co-construction | NIRD</title>
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --nird-dark: #0f1724;
+            --nird-darker: #0a0f1a;
+            --nird-blue: #3498db;
+            --nird-green: #2ecc71;
+            --nird-yellow: #f1c40f;
+            --nird-red: #e74c3c;
+            --nird-light: #e6eef6;
+            --nird-gray: #9aa4b2;
+            --nird-card-bg: rgba(30, 41, 59, 0.7);
+            --nird-border: rgba(255, 255, 255, 0.1);
+            --gradient-bg: linear-gradient(135deg, #0f1724 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        
+        body {
+            background: var(--gradient-bg);
+            color: var(--nird-light);
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(46, 204, 113, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(52, 152, 219, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(241, 196, 15, 0.05) 0%, transparent 40%);
+            z-index: 1;
+        }
+        
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 36, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            text-align: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--nird-border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav a {
+            margin: 0 15px;
+            color: var(--nird-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+        
+        nav a:hover {
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--nird-blue);
+            transform: translateY(-2px);
+        }
+        
+        nav a.active {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--nird-green);
+            font-weight: 600;
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--nird-green);
+            border-radius: 50%;
+        }
+        
+        /* ===== CONTAINER & CONTENT ===== */
+        .container {
+            max-width: 800px;
+            margin: 80px auto 40px;
+            padding: 30px;
+            position: relative;
+            z-index: 10;
+            background: var(--nird-card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--nird-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Header */
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--nird-border);
+        }
+        
+        .chapter-title {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--nird-green), var(--nird-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .chapter-subtitle {
+            font-size: 1.2rem;
+            color: var(--nird-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Progress Section */
+        .progress-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .progress-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .progress-label {
+            font-weight: 600;
+            color: var(--nird-light);
+        }
+        
+        .progress-value {
+            font-weight: 700;
+            color: var(--nird-green);
+            font-size: 1.2rem;
+        }
+        
+        .progress-bar-container {
+            flex-grow: 1;
+            max-width: 300px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 0 20px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--nird-blue), var(--nird-green));
+            border-radius: 5px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        
+        /* Form Styling */
+        .form-container {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--nird-light);
+            font-size: 1.1rem;
+        }
+        
+        .form-group label i {
+            color: var(--nird-blue);
+            margin-right: 8px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--nird-border);
+            border-radius: 10px;
+            color: var(--nird-light);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--nird-blue);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .hint {
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .hint i {
+            color: var(--nird-yellow);
+        }
+        
+        /* Project Examples */
+        .examples-container {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .examples-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--nird-light);
+            font-size: 1.1rem;
+        }
+        
+        .examples-title i {
+            color: var(--nird-yellow);
+        }
+        
+        .example-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .example-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--nird-green);
+        }
+        
+        .example-item h4 {
+            color: var(--nird-green);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .example-item p {
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+            margin: 0;
+        }
+        
+        /* Buttons */
+        .buttons-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .submit-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--nird-green), #27ae60);
+            color: var(--nird-dark);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .submit-btn i {
+            font-size: 1.2rem;
+        }
+        
+        .next-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--nird-blue), #2980b9);
+            color: var(--nird-light);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            display: none;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        /* Feedback */
+        .feedback {
+            padding: 20px;
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .feedback.success {
+            background: rgba(46, 204, 113, 0.1);
+            border-color: rgba(46, 204, 113, 0.3);
+            color: var(--nird-green);
+        }
+        
+        .feedback.error {
+            background: rgba(231, 76, 60, 0.1);
+            border-color: rgba(231, 76, 60, 0.3);
+            color: var(--nird-red);
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--nird-border);
+            color: var(--nird-gray);
+            font-size: 0.9rem;
+        }
+        
+        .footer a {
+            color: var(--nird-blue);
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin: 70px 20px 30px;
+                padding: 20px;
+            }
+            
+            .chapter-title {
+                font-size: 2rem;
+            }
+            
+            nav a {
+                margin: 0 8px;
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .progress-section {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .progress-bar-container {
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+            }
+            
+            .submit-btn,
+            .next-btn {
+                width: 100%;
+            }
+            
+            .example-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                margin: 60px 15px 20px;
+                padding: 15px;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            nav {
+                padding: 10px 0;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            nav a {
+                font-size: 0.75rem;
+                margin: 0 5px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <a href="index.html"><i class="fas fa-home"></i> Accueil</a>
+        <a href="chapitre1.html"><i class="fas fa-bolt"></i> Chapitre 1</a>
+        <a href="chapitre2.html"><i class="fas fa-tools"></i> Chapitre 2</a>
+        <a href="chapitre3.html"><i class="fas fa-map"></i> Chapitre 3</a>
+        <a href="chapitre4.html"><i class="fas fa-users"></i> Chapitre 4</a>
+        <a href="communaute.html" class="active"><i class="fas fa-hands-helping"></i> Chapitre 5</a>
+       
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="chapter-header">
+            <h1 class="chapter-title"><i class="fas fa-hands-helping"></i> Chapitre 5 — Co-construction</h1>
+            <p class="chapter-subtitle">Propose une idée pour un projet numérique local, ouvert et autonome</p>
+        </div>
+        
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span class="progress-label">Progression du chapitre :</span>
+                <span class="progress-value" id="progressValue">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-info">
+                <span class="progress-label">Graines :</span>
+                <span class="progress-value" id="seedCount">0</span>
+                <i class="fas fa-seedling" style="color: var(--nird-green);"></i>
+            </div>
+        </div>
+        
+        <!-- Project Examples -->
+        <div class="examples-container">
+            <h3 class="examples-title"><i class="fas fa-lightbulb"></i> Exemples d'inspiration</h3>
+            <div class="example-list">
+                <div class="example-item">
+                    <h4>Plateforme de partage d'outils</h4>
+                    <p>Système communautaire pour prêter/emprunter des outils numériques entre voisins</p>
+                </div>
+                <div class="example-item">
+                    <h4>FabLab solidaire</h4>
+                    <p>Atelier de fabrication numérique ouvert à tous avec des équipements reconditionnés</p>
+                </div>
+                <div class="example-item">
+                    <h4>Réseau de compétences</h4>
+                    <p>Plateforme de mise en relation pour l'entraide numérique locale</p>
+                </div>
+                <div class="example-item">
+                    <h4>Bibliothèque de ressources libres</h4>
+                    <p>Centre de documentation numérique avec des contenus éducatifs ouverts</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Form -->
+        <div class="form-container">
+            <div class="form-group">
+                <label for="idea"><i class="fas fa-pen-alt"></i> Nom de ton projet</label>
+                <input type="text" id="idea" placeholder="Ex: Réparothèque communautaire" maxlength="60">
+                <div class="hint"><i class="fas fa-info-circle"></i> Un nom court et évocateur</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="description"><i class="fas fa-align-left"></i> Description du projet</label>
+                <textarea id="description" placeholder="Décris en détail ton idée de projet... 
+• Quels problèmes résout-il ?
+• À qui s'adresse-t-il ?
+• Quelles ressources nécessite-t-il ?
+• Comment sera-t-il géré ?"></textarea>
+                <div class="hint"><i class="fas fa-lightbulb"></i> Sois précis et inspirant ! Minimum 150 caractères</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="category"><i class="fas fa-tag"></i> Catégorie</label>
+                <select id="category">
+                    <option value="">Choisis une catégorie</option>
+                    <option value="solidarity">Solidarité numérique</option>
+                    <option value="education">Éducation aux communs</option>
+                    <option value="environment">Écologie numérique</option>
+                    <option value="culture">Culture libre</option>
+                    <option value="innovation">Innovation sociale</option>
+                    <option value="other">Autre</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="impact"><i class="fas fa-leaf"></i> Impact envisagé</label>
+                <textarea id="impact" rows="2" placeholder="Quel impact positif aura ton projet sur la communauté ? (social, environnemental, économique...)"></textarea>
+            </div>
+        </div>
+        
+        <!-- Feedback -->
+        <div class="feedback" id="feedback"></div>
+        
+        <!-- Buttons -->
+        <div class="buttons-container">
+            <button class="submit-btn" onclick="submitIdea()">
+                <i class="fas fa-paper-plane"></i> Soumettre mon projet
+            </button>
+            
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><i class="fas fa-seedling"></i> Chaque idée soumise fait grandir la forêt numérique responsable</p>
+            <p>NIRD - L'Éveil Numérique | <a href="communaute.html">Rejoindre la communauté</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Charger le compteur de graines
+        function loadSeedCount() {
+            const savedSeeds = localStorage.getItem('nirdSeeds') || '0';
+            document.getElementById('seedCount').textContent = savedSeeds;
+            return parseInt(savedSeeds);
+        }
+        
+        // Mettre à jour la progression
+        function updateProgress() {
+            const projectSubmitted = localStorage.getItem('chapter5Submitted') === 'true';
+            const progressBar = document.getElementById('progressBar');
+            const progressValue = document.getElementById('progressValue');
+            
+            if (projectSubmitted) {
+                progressBar.style.width = '100%';
+                progressValue.textContent = '100%';
+                document.getElementById('nextBtn').style.display = 'flex';
+            } else {
+                progressBar.style.width = '0%';
+                progressValue.textContent = '0%';
+                document.getElementById('nextBtn').style.display = 'none';
+            }
+        }
+        
+        // Soumettre une idée
+        function submitIdea() {
+            const idea = document.getElementById('idea').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const category = document.getElementById('category').value;
+            const impact = document.getElementById('impact').value.trim();
+            const feedback = document.getElementById('feedback');
+            
+            // Validation
+            if (!idea || !description) {
+                showFeedback('Veuillez remplir au moins le nom et la description de votre projet.', 'error');
+                return;
+            }
+            
+            if (description.length < 150) {
+                showFeedback('La description doit contenir au moins 150 caractères.', 'error');
+                return;
+            }
+            
+            if (!category) {
+                showFeedback('Veuillez sélectionner une catégorie.', 'error');
+                return;
+            }
+            
+            // Récupérer les projets existants
+            let projects = JSON.parse(localStorage.getItem('nirdProjects') || '[]');
+            
+            // Ajouter le nouveau projet
+            const newProject = {
+                id: Date.now(),
+                name: idea,
+                description: description,
+                category: category,
+                impact: impact,
+                date: new Date().toISOString(),
+                status: 'en attente',
+                votes: 0
+            };
+            
+            projects.push(newProject);
+            localStorage.setItem('nirdProjects', JSON.stringify(projects));
+            
+            // Marquer le chapitre comme complété
+            localStorage.setItem('chapter5Submitted', 'true');
+            localStorage.setItem('chapter5Unlocked', 'true');
+            
+            // Ajouter des graines
+            let seeds = loadSeedCount();
+            seeds += 75; // Récompense pour la soumission d'un projet
+            localStorage.setItem('nirdSeeds', seeds.toString());
+            
+            // Mettre à jour l'affichage
+            loadSeedCount();
+            updateProgress();
+            
+            // Afficher le feedback de succès
+            showFeedback(
+                `Félicitations ! Ton projet "${idea}" a été soumis avec succès. ` +
+                `Tu as gagné 75 graines ! La communauté va maintenant pouvoir le découvrir et voter.`,
+                'success'
+            );
+            
+            // Afficher le bouton suivant
+            document.getElementById('nextBtn').style.display = 'flex';
+            document.getElementById('nextBtn').classList.add('pulse');
+            
+            // Sauvegarder les données du projet pour la page de fin
+            localStorage.setItem('lastSubmittedProject', JSON.stringify(newProject));
+            
+            // Optionnel : Réinitialiser le formulaire
+            document.getElementById('idea').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('category').value = '';
+            document.getElementById('impact').value = '';
+        }
+        
+        // Afficher le feedback
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = `feedback show ${type}`;
+            
+            // Faire défiler jusqu'au feedback
+            feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Masquer après 8 secondes
+            setTimeout(() => {
+                feedback.classList.remove('show');
+            }, 8000);
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Charger les données
+            loadSeedCount();
+            updateProgress();
+            
+            // Vérifier si un projet a déjà été soumis
+            if (localStorage.getItem('chapter5Submitted') === 'true') {
+                showFeedback(
+                    'Tu as déjà soumis un projet pour ce chapitre. Tu peux maintenant continuer vers la fin !',
+                    'success'
+                );
+                document.getElementById('nextBtn').style.display = 'flex';
+                document.getElementById('nextBtn').classList.add('pulse');
+            }
+            
+            // Pré-remplir le formulaire si en cours de rédaction
+            const savedDraft = localStorage.getItem('chapter5Draft');
+            if (savedDraft && localStorage.getItem('chapter5Submitted') !== 'true') {
+                try {
+                    const draft = JSON.parse(savedDraft);
+                    document.getElementById('idea').value = draft.name || '';
+                    document.getElementById('description').value = draft.description || '';
+                    document.getElementById('category').value = draft.category || '';
+                    document.getElementById('impact').value = draft.impact || '';
+                    showFeedback('Brouillon restauré. Tu peux continuer ta soumission.', 'success');
+                } catch (e) {
+                    console.error('Erreur lors du chargement du brouillon:', e);
+                }
+            }
+            
+            // Sauvegarder automatiquement le brouillon
+            const formInputs = document.querySelectorAll('#idea, #description, #category, #impact');
+            formInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    if (localStorage.getItem('chapter5Submitted') !== 'true') {
+                        const draft = {
+                            name: document.getElementById('idea').value,
+                            description: document.getElementById('description').value,
+                            category: document.getElementById('category').value,
+                            impact: document.getElementById('impact').value,
+                            savedAt: new Date().toISOString()
+                        };
+                        localStorage.setItem('chapter5Draft', JSON.stringify(draft));
+                    }
+                });
+            });
+            
+            // Ajouter un compteur de caractères pour la description
+            const descriptionField = document.getElementById('description');
+            const descriptionHint = document.querySelector('.form-group textarea + .hint');
+            
+            descriptionField.addEventListener('input', function() {
+                const charCount = this.value.length;
+                const minChars = 150;
+                
+                if (descriptionHint) {
+                    if (charCount < minChars) {
+                        descriptionHint.innerHTML = `<i class="fas fa-info-circle"></i> ${minChars - charCount} caractères restants (minimum ${minChars})`;
+                        descriptionHint.style.color = 'var(--nird-red)';
+                    } else {
+                        descriptionHint.innerHTML = `<i class="fas fa-check-circle"></i> ${charCount} caractères - Parfait !`;
+                        descriptionHint.style.color = 'var(--nird-green)';
+                    }
+                }
+            });
+            
+            // Déclencher l'événement input pour initialiser le compteur
+            if (descriptionField.value) {
+                descriptionField.dispatchEvent(new Event('input'));
+            }
+        });
+    </script>
+</body>
+</html>

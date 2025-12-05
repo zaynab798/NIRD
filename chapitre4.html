@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 4 : La Conquête Collaborative | NIRD</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chapters.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header>
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-leaf logo-icon"></i>
+                    <h1>NIRD</h1>
+                </a>
+            </div>
+            <p class="tagline">Chapitre 4 : La Conquête Collaborative</p>
+            
+            <!-- Barre de progression globale -->
+            <div class="global-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="globalProgressFill"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="progressPercentage">0%</span>
+                    <span>• Grade: <span id="userRank">Apprenti Éconumérique</span></span>
+                    <span>• Graines: <span id="seedCount">0</span> <i class="fas fa-seedling"></i></span>
+                </div>
+            </div>
+            
+            <!-- Navigation principale -->
+            <nav class="main-nav">
+                <a href="index.html" class="nav-btn">
+                    <i class="fas fa-home"></i> Accueil
+                </a>
+                <a href="chapitre1.html" class="nav-btn">
+                    <i class="fas fa-bolt"></i> Chapitre 1
+                </a>
+                <a href="chapitre2.html" class="nav-btn">
+                    <i class="fas fa-tools"></i> Chapitre 2
+                </a>
+                <a href="chapitre3.html" class="nav-btn">
+                    <i class="fas fa-map"></i> Chapitre 3
+                </a>
+                <a href="chapitre4.html" class="nav-btn active">
+                    <i class="fas fa-users"></i> Chapitre 4
+                </a>
+                <a href="communaute.html" class="nav-btn">
+                    <i class="fas fa-globe"></i> Communauté
+                </a>
+            </nav>
+        </header>
+
+        <!-- Contenu du chapitre 4 -->
+        <main class="chapter-content">
+            <h1 class="chapter-title">La Conquête Collaborative</h1>
+            <p class="chapter-subtitle">Mobilise ta communauté et planifie la transition numérique complète de ton établissement</p>
+            
+            <!-- Introduction narrative -->
+            <div class="narrative">
+                <p>Tu arrives au sommet de la tour de contrôle NIRD. Devant toi, une carte complète de ton établissement attend d'être transformée.</p>
+                <p>Le terminal central affiche : <em>"Phase finale engagée. Ton expertise, combinée à la force collective, va maintenant opérer la transition complète. Chaque graine plantée devient un arbre dans la forêt numérique responsable."</em></p>
+            </div>
+            
+            <!-- Carte interactive de l'établissement -->
+            <div class="school-map-game">
+                <h2><i class="fas fa-school"></i> Plan de Transition Numérique</h2>
+                <p>Clique sur les différents espaces de ton établissement pour y déployer les solutions NIRD</p>
+                
+                <div class="school-map-container">
+                    <div class="school-map" id="schoolMap">
+                        <!-- Zones de l'école -->
+                        <div class="school-zone" data-zone="salle-info" style="top: 20%; left: 20%; width: 25%; height: 30%;">
+                            <div class="zone-label">Salle Informatique</div>
+                            <div class="zone-status" id="status-salle-info">Non transformée</div>
+                        </div>
+                        
+                        <div class="school-zone" data-zone="cdi" style="top: 20%; left: 55%; width: 20%; height: 25%;">
+                            <div class="zone-label">CDI</div>
+                            <div class="zone-status" id="status-cdi">Non transformée</div>
+                        </div>
+                        
+                        <div class="school-zone" data-zone="salle-profs" style="top: 60%; left: 15%; width: 20%; height: 25%;">
+                            <div class="zone-label">Salle des Profs</div>
+                            <div class="zone-status" id="status-salle-profs">Non transformée</div>
+                        </div>
+                        
+                        <div class="school-zone" data-zone="salle-cours" style="top: 55%; left: 40%; width: 30%; height: 35%;">
+                            <div class="zone-label">Salles de Cours</div>
+                            <div class="zone-status" id="status-salle-cours">Non transformée</div>
+                        </div>
+                        
+                        <div class="school-zone" data-zone="administration" style="top: 60%; left: 75%; width: 25%; height: 25%;">
+                            <div class="zone-label">Administration</div>
+                            <div class="zone-status" id="status-administration">Non transformée</div>
+                        </div>
+                    </div>
+                    
+                    <div class="transformation-panel" id="transformationPanel">
+                        <div class="panel-header">
+                            <h3 id="selectedZoneName">Sélectionne une zone</h3>
+                            <div class="transformation-progress">
+                                <span>Transformation : </span>
+                                <span class="progress-value" id="zoneProgress">0%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="transformation-options" id="transformationOptions">
+                            <p>Sélectionne une zone de l'établissement pour voir les options de transformation disponibles.</p>
+                        </div>
+                        
+                        <div class="resource-management">
+                            <h4>Gestion des Ressources</h4>
+                            <div class="resources">
+                                <div class="resource">
+                                    <i class="fas fa-users"></i>
+                                    <span>Équipe disponible : </span>
+                                    <span class="resource-value" id="teamResource">5</span>
+                                </div>
+                                <div class="resource">
+                                    <i class="fas fa-euro-sign"></i>
+                                    <span>Budget : </span>
+                                    <span class="resource-value" id="budgetResource">10000</span> €
+                                </div>
+                                <div class="resource">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Temps restant : </span>
+                                    <span class="resource-value" id="timeResource">12</span> semaines
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-controls">
+                            <button class="action-btn" id="deploySolutionBtn" disabled>
+                                <i class="fas fa-rocket"></i> Déployer cette solution
+                            </button>
+                            <button class="action-btn secondary" id="consultCommunityBtn">
+                                <i class="fas fa-hands-helping"></i> Consulter la communauté
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Arbre des graines communautaire -->
+            <div class="community-seed-tree">
+                <h2><i class="fas fa-tree"></i> L'Arbre des Graines Collectives</h2>
+                <p>Chaque action collaborative fait grandir notre arbre communautaire</p>
+                
+                <div class="tree-growth-container">
+                    <div class="tree-visual" id="seedTree">
+                        <!-- L'arbre est généré dynamiquement -->
+                        <div class="tree-base">
+                            <div class="tree-trunk"></div>
+                            <div class="tree-roots"></div>
+                        </div>
+                        <div class="tree-foliage" id="treeFoliage">
+                            <!-- Les feuilles sont ajoutées dynamiquement -->
+                        </div>
+                        <div class="tree-seeds-count">
+                            <i class="fas fa-seedling"></i>
+                            <span id="totalCommunitySeeds">0</span> graines
+                        </div>
+                    </div>
+                    
+                    <div class="tree-stats">
+                        <h3>Notre Impact Collectif</h3>
+                        <div class="collective-impact">
+                            <div class="impact-stat">
+                                <i class="fas fa-bolt"></i>
+                                <div>
+                                    <div class="impact-value" id="energySavedTotal">0</div>
+                                    <div class="impact-label">kWh économisés</div>
+                                </div>
+                            </div>
+                            <div class="impact-stat">
+                                <i class="fas fa-recycle"></i>
+                                <div>
+                                    <div class="impact-value" id="equipmentSavedTotal">0</div>
+                                    <div class="impact-label">appareils sauvés</div>
+                                </div>
+                            </div>
+                            <div class="impact-stat">
+                                <i class="fas fa-user-graduate"></i>
+                                <div>
+                                    <div class="impact-value" id="peopleTrainedTotal">0</div>
+                                    <div class="impact-label">personnes formées</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="community-contributions">
+                            <h4>Dernières contributions</h4>
+                            <div class="contributions-list" id="contributionsList">
+                                <!-- Les contributions sont ajoutées dynamiquement -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Plan d'action final -->
+            <div class="final-action-plan">
+                <h2><i class="fas fa-clipboard-list"></i> Plan d'Action Final</h2>
+                <p>Élabore la stratégie complète de transition numérique de ton établissement</p>
+                
+                <div class="planning-board">
+                    <div class="timeline">
+                        <h3>Calendrier de Transition (12 semaines)</h3>
+                        <div class="timeline-steps" id="timelineSteps">
+                            <!-- Les étapes sont ajoutées dynamiquement -->
+                        </div>
+                    </div>
+                    
+                    <div class="stakeholders">
+                        <h3>Parties Prenantes à Impliquer</h3>
+                        <div class="stakeholder-list">
+                            <div class="stakeholder">
+                                <input type="checkbox" id="stakeholder1" checked>
+                                <label for="stakeholder1">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>Équipe pédagogique</span>
+                                </label>
+                            </div>
+                            <div class="stakeholder">
+                                <input type="checkbox" id="stakeholder2">
+                                <label for="stakeholder2">
+                                    <i class="fas fa-user-graduate"></i>
+                                    <span>Élèves délégués</span>
+                                </label>
+                            </div>
+                            <div class="stakeholder">
+                                <input type="checkbox" id="stakeholder3">
+                                <label for="stakeholder3">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>Direction</span>
+                                </label>
+                            </div>
+                            <div class="stakeholder">
+                                <input type="checkbox" id="stakeholder4">
+                                <label for="stakeholder4">
+                                    <i class="fas fa-tools"></i>
+                                    <span>Service technique</span>
+                                </label>
+                            </div>
+                            <div class="stakeholder">
+                                <input type="checkbox" id="stakeholder5">
+                                <label for="stakeholder5">
+                                    <i class="fas fa-users"></i>
+                                    <span>Parents d'élèves</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="final-challenge">
+                    <h3>Défi Final : Présentation au Conseil d'Administration</h3>
+                    <p>Prépare ta présentation pour convaincre le conseil d'administration d'adopter le plan NIRD.</p>
+                    
+                    <div class="presentation-builder">
+                        <div class="slide" id="slide1">
+                            <h4>Slide 1 : Contexte et Enjeux</h4>
+                            <textarea placeholder="Décris le contexte actuel et les enjeux de la transition numérique..." rows="3"></textarea>
+                        </div>
+                        <div class="slide" id="slide2">
+                            <h4>Slide 2 : Solutions Proposées</h4>
+                            <textarea placeholder="Présente les solutions NIRD que tu as testées..." rows="3"></textarea>
+                        </div>
+                        <div class="slide" id="slide3">
+                            <h4>Slide 3 : Planning et Budget</h4>
+                            <textarea placeholder="Détaille le planning et le budget nécessaire..." rows="3"></textarea>
+                        </div>
+                        <div class="slide" id="slide4">
+                            <h4>Slide 4 : Bénéfices Attendus</h4>
+                            <textarea placeholder="Liste les bénéfices pour l'établissement..." rows="3"></textarea>
+                        </div>
+                    </div>
+                    
+                    <button class="action-btn" id="validatePresentationBtn">
+                        <i class="fas fa-check-double"></i> Valider la présentation finale
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Cérémonie de fin -->
+            <div class="completion-ceremony" id="completionCeremony" style="display: none;">
+                <div class="ceremony-content">
+                    <i class="fas fa-trophy ceremony-icon"></i>
+                    <h2>Félicitations, Résistant Numérique !</h2>
+                    <p class="ceremony-subtitle">Tu as complété avec succès la formation NIRD</p>
+                    
+                    <div class="achievements">
+                        <div class="achievement">
+                            <i class="fas fa-medal"></i>
+                            <h3>Nouveau Grade</h3>
+                            <p id="finalGrade">Architecte de la Transition</p>
+                        </div>
+                        <div class="achievement">
+                            <i class="fas fa-seedling"></i>
+                            <h3>Graines Collectées</h3>
+                            <p id="finalSeeds">0</p>
+                        </div>
+                        <div class="achievement">
+                            <i class="fas fa-leaf"></i>
+                            <h3>Impact Environnemental</h3>
+                            <p id="finalImpact">0 kg CO2 économisé</p>
+                        </div>
+                    </div>
+                    
+                    <div class="final-message">
+                        <p>Tu es maintenant un Architecte de la Transition numérique. Ton parcours ne fait que commencer.</p>
+                        <p>Rejoins la communauté NIRD pour continuer à apprendre, partager et transformer le numérique éducatif.</p>
+                    </div>
+                    
+                    <div class="ceremony-actions">
+                        <a href="communaute.html" class="action-btn">
+                            <i class="fas fa-globe"></i> Rejoindre la Communauté
+                        </a>
+                        <button class="action-btn secondary" id="shareAchievementBtn">
+                            <i class="fas fa-share-alt"></i> Partager mon parcours
+                        </button>
+                        <button class="action-btn secondary" id="downloadCertificatBtn">
+                            <i class="fas fa-download"></i> Télécharger mon certificat
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation entre chapitres -->
+            <div class="chapter-nav">
+                <a href="chapitre3.html" class="prev-chapter">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Chapitre 3 : L'Archipel des Solutions</span>
+                </a>
+                
+                <div class="chapter-completion">
+                    <p>Progression du chapitre : <span id="chapterProgress">0%</span></p>
+                    <div class="mini-progress-bar">
+                        <div class="mini-progress-fill" id="chapterProgressFill"></div>
+                    </div>
+                </div>
+                
+                <a href="communaute.html" class="next-chapter" id="completeChapterBtn">
+    <span>Terminer l'aventure</span>
+    <i class="fas fa-flag-checkered"></i>
+</a>
+            </div>
+        </main>
+
+        <!-- Pied de page -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NIRD - Chapitre 4</h4>
+                    <p>La Conquête Collaborative</p>
+                    <p>Objectif : Planifier et déployer la transition numérique complète</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Dernier conseil</h4>
+                    <p>La vraie révolution numérique est collective. N'oublie jamais que chaque petit geste compte, et que chaque personne convaincue devient un nouvel ambassadeur.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Ton héritage</h4>
+                    <div class="legacy-preview">
+                        <p>Graines plantées : <span id="legacySeeds">0</span></p>
+                        <p>Impact estimé : <span id="legacyImpact">0</span> kg CO2 économisé</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 NIRD - L'Éveil Numérique | Merci d'être un Résistant Numérique</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/progression.js"></script>
+    <script>
+                // Script spécifique au chapitre 4
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser la progression
+            loadProgression();
+            
+            // Vérifier si le chapitre est débloqué
+            if (localStorage.getItem('chapter4Unlocked') !== 'true') {
+                alert('Tu dois d\'abord terminer le chapitre 3 !');
+                window.location.href = 'chapitre3.html';
+            }
+            
+            // Variables du jeu
+            let transformedZones = [];
+            let selectedZone = null;
+            let selectedSolution = null;
+            let resources = {
+                team: 5,
+                budget: 10000,
+                time: 12
+            };
+            
+            let communitySeeds = 0;
+            let collectiveImpact = {
+                energy: 0,
+                equipment: 0,
+                people: 0
+            };
+            
+            // Solutions disponibles par zone
+            const zoneSolutions = {
+                'salle-info': [
+                    {
+                        id: 'virtualization',
+                        name: 'Virtualisation des serveurs',
+                        description: 'Consolide plusieurs serveurs physiques en machines virtuelles sur un seul serveur reconditionné.',
+                        cost: 2000,
+                        team: 2,
+                        time: 3,
+                        impact: { energy: 500, equipment: 3, people: 2, seeds: 50 }
+                    },
+                    {
+                        id: 'linux-migration',
+                        name: 'Migration vers Linux',
+                        description: 'Migre tous les postes vers une distribution Linux éducative (comme Ubuntu Edu).',
+                        cost: 500,
+                        team: 3,
+                        time: 4,
+                        impact: { energy: 200, equipment: 0, people: 15, seeds: 75 }
+                    },
+                    {
+                        id: 'power-management',
+                        name: 'Gestion intelligente de l\'énergie',
+                        description: 'Installe des systèmes de coupure automatique et d\'optimisation de la consommation.',
+                        cost: 800,
+                        team: 1,
+                        time: 2,
+                        impact: { energy: 300, equipment: 0, people: 5, seeds: 30 }
+                    }
+                ],
+                'cdi': [
+                    {
+                        id: 'digital-library',
+                        name: 'Bibliothèque numérique',
+                        description: 'Crée une bibliothèque numérique avec des ressources éducatives libres.',
+                        cost: 1000,
+                        team: 2,
+                        time: 3,
+                        impact: { energy: 100, equipment: 5, people: 10, seeds: 40 }
+                    },
+                    {
+                        id: 'reconditioned-computers',
+                        name: 'Postes reconditionnés',
+                        description: 'Équipe le CDI avec des ordinateurs reconditionnés sous Linux.',
+                        cost: 1500,
+                        team: 2,
+                        time: 2,
+                        impact: { energy: 150, equipment: 8, people: 8, seeds: 60 }
+                    }
+                ],
+                'salle-profs': [
+                    {
+                        id: 'collab-tools',
+                        name: 'Outils collaboratifs libres',
+                        description: 'Déploie une suite bureautique collaborative (Nextcloud, OnlyOffice).',
+                        cost: 300,
+                        team: 1,
+                        time: 1,
+                        impact: { energy: 50, equipment: 0, people: 20, seeds: 35 }
+                    },
+                    {
+                        id: 'training-space',
+                        name: 'Espace de formation',
+                        description: 'Crée un espace dédié à la formation aux outils numériques responsables.',
+                        cost: 600,
+                        team: 1,
+                        time: 2,
+                        impact: { energy: 30, equipment: 3, people: 25, seeds: 45 }
+                    }
+                ],
+                'salle-cours': [
+                    {
+                        id: 'interactive-boards',
+                        name: 'Tableaux interactifs libres',
+                        description: 'Remplace les solutions propriétaires par des alternatives libres.',
+                        cost: 2500,
+                        team: 2,
+                        time: 4,
+                        impact: { energy: 400, equipment: 2, people: 30, seeds: 80 }
+                    },
+                    {
+                        id: 'charging-stations',
+                        name: 'Stations de charge solaire',
+                        description: 'Installe des stations de charge pour tablettes alimentées par panneaux solaires.',
+                        cost: 1200,
+                        team: 2,
+                        time: 3,
+                        impact: { energy: 600, equipment: 0, people: 10, seeds: 55 }
+                    }
+                ],
+                'administration': [
+                    {
+                        id: 'document-management',
+                        name: 'Gestion documentaire libre',
+                        description: 'Met en place un système de gestion documentaire open source.',
+                        cost: 800,
+                        team: 2,
+                        time: 3,
+                        impact: { energy: 150, equipment: 0, people: 8, seeds: 35 }
+                    },
+                    {
+                        id: 'eco-printing',
+                        name: 'Politique d\'impression responsable',
+                        description: 'Met en place une politique d\'impression écoresponsable avec suivi.',
+                        cost: 400,
+                        team: 1,
+                        time: 1,
+                        impact: { energy: 200, equipment: 0, people: 12, seeds: 25 }
+                    }
+                ]
+            };
+            
+            // Éléments du DOM
+            const transformationPanel = document.getElementById('transformationPanel');
+            const selectedZoneName = document.getElementById('selectedZoneName');
+            const zoneProgress = document.getElementById('zoneProgress');
+            const transformationOptions = document.getElementById('transformationOptions');
+            const deploySolutionBtn = document.getElementById('deploySolutionBtn');
+            const consultCommunityBtn = document.getElementById('consultCommunityBtn');
+            const completeChapterBtn = document.getElementById('completeChapterBtn');
+            const completionCeremony = document.getElementById('completionCeremony');
+            
+            // Charger l'état sauvegardé
+            function loadSavedState() {
+    const savedState = localStorage.getItem('chapter4State');
+    if (savedState) {
+        try {
+            const state = JSON.parse(savedState);
+            transformedZones = state.transformedZones || [];
+            resources = state.resources || { team: 5, budget: 10000, time: 12 };
+            communitySeeds = state.communitySeeds || 0;
+            collectiveImpact = state.collectiveImpact || { energy: 0, equipment: 0, people: 0 };
+            
+            // Mettre à jour l'affichage
+            updateResourcesDisplay();
+            updateCollectiveImpact();
+            updateZonesStatus();
+            updateTreeVisualization();
+        } catch (e) {
+            console.error('Erreur lors du chargement de l\'état:', e);
+        }
+    }
+    
+    // Charger les contributions de la communauté
+    loadCommunityContributions();
+}
+            
+            // Sauvegarder l'état
+            function saveState() {
+                const state = {
+                    transformedZones,
+                    resources,
+                    communitySeeds,
+                    collectiveImpact,
+                    timestamp: new Date().toISOString()
+                };
+                localStorage.setItem('chapter4State', JSON.stringify(state));
+            }
+            
+            // Mettre à jour l'affichage des ressources
+            function updateResourcesDisplay() {
+                document.getElementById('teamResource').textContent = resources.team;
+                document.getElementById('budgetResource').textContent = resources.budget;
+                document.getElementById('timeResource').textContent = resources.time;
+                
+                // Mettre à jour la prévision d'héritage
+                document.getElementById('legacySeeds').textContent = communitySeeds;
+                document.getElementById('legacyImpact').textContent = Math.floor(collectiveImpact.energy * 0.3); // Estimation CO2
+            }
+            
+            // Mettre à jour l'impact collectif
+            function updateCollectiveImpact() {
+                document.getElementById('energySavedTotal').textContent = collectiveImpact.energy;
+                document.getElementById('equipmentSavedTotal').textContent = collectiveImpact.equipment;
+                document.getElementById('peopleTrainedTotal').textContent = collectiveImpact.people;
+                document.getElementById('totalCommunitySeeds').textContent = communitySeeds;
+            }
+            
+            // Mettre à jour le statut des zones
+            function updateZonesStatus() {
+                transformedZones.forEach(zone => {
+                    const statusElement = document.getElementById(`status-${zone.zoneId}`);
+                    if (statusElement) {
+                        statusElement.textContent = `${zone.solutionName} ✓`;
+                        statusElement.style.color = 'var(--nird-green)';
+                        
+                        // Marquer la zone comme transformée visuellement
+                        const zoneElement = document.querySelector(`.school-zone[data-zone="${zone.zoneId}"]`);
+                        if (zoneElement) {
+                            zoneElement.classList.add('transformed');
+                        }
+                    }
+                });
+            }
+            
+            // Afficher les options de transformation pour une zone
+            function showZoneOptions(zoneId) {
+                selectedZone = zoneId;
+                const zoneName = document.querySelector(`.school-zone[data-zone="${zoneId}"] .zone-label`).textContent;
+                
+                selectedZoneName.textContent = zoneName;
+                
+                // Calculer la progression de cette zone
+                const zoneTransformations = transformedZones.filter(z => z.zoneId === zoneId);
+                const progress = zoneTransformations.length > 0 ? 100 : 0;
+                zoneProgress.textContent = `${progress}%`;
+                
+                // Afficher les solutions disponibles
+                transformationOptions.innerHTML = '';
+                
+                if (zoneSolutions[zoneId]) {
+                    const isTransformed = zoneTransformations.length > 0;
+                    
+                    if (isTransformed) {
+                        transformationOptions.innerHTML = `
+                            <div class="zone-completed">
+                                <i class="fas fa-check-circle"></i>
+                                <p>Cette zone a déjà été transformée avec :</p>
+                                <p><strong>${zoneTransformations[0].solutionName}</strong></p>
+                            </div>
+                        `;
+                        deploySolutionBtn.disabled = true;
+                    } else {
+                        zoneSolutions[zoneId].forEach(solution => {
+                            const canAfford = solution.cost <= resources.budget && 
+                                            solution.team <= resources.team && 
+                                            solution.time <= resources.time;
+                            
+                            const solutionElement = document.createElement('div');
+                            solutionElement.className = `solution-option ${!canAfford ? 'unavailable' : ''}`;
+                            solutionElement.innerHTML = `
+                                <div class="solution-header">
+                                    <h4>${solution.name}</h4>
+                                    <span class="solution-cost">${solution.cost}€</span>
+                                </div>
+                                <p>${solution.description}</p>
+                                <div class="solution-requirements">
+                                    <span><i class="fas fa-users"></i> ${solution.team} personnes</span>
+                                    <span><i class="fas fa-clock"></i> ${solution.time} semaines</span>
+                                </div>
+                                <div class="solution-impact">
+                                    <span><i class="fas fa-bolt"></i> ${solution.impact.energy} kWh/an</span>
+                                    <span><i class="fas fa-recycle"></i> ${solution.impact.equipment} appareils</span>
+                                    <span><i class="fas fa-user-graduate"></i> ${solution.impact.people} personnes</span>
+                                    <span><i class="fas fa-seedling"></i> +${solution.impact.seeds} graines</span>
+                                </div>
+                                ${canAfford ? 
+                                    `<button class="select-solution-btn" data-solution-id="${solution.id}">
+                                        <i class="fas fa-check"></i> Sélectionner
+                                    </button>` :
+                                    `<div class="solution-unavailable">
+                                        <i class="fas fa-lock"></i> Ressources insuffisantes
+                                    </div>`
+                                }
+                            `;
+                            transformationOptions.appendChild(solutionElement);
+                        });
+                        
+                        // Activer les boutons de sélection
+                        solutionElements = transformationOptions.querySelectorAll('.select-solution-btn');
+                        solutionElements.forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                selectSolution(this.dataset.solutionId);
+                            });
+                        });
+                        
+                        deploySolutionBtn.disabled = true;
+                    }
+                }
+            }
+            
+            // Sélectionner une solution
+            function selectSolution(solutionId) {
+                const solution = zoneSolutions[selectedZone].find(s => s.id === solutionId);
+                if (!solution) return;
+                
+                selectedSolution = solution;
+                
+                // Désactiver tous les boutons de sélection
+                document.querySelectorAll('.select-solution-btn').forEach(btn => {
+                    btn.disabled = true;
+                });
+                
+                // Activer le bouton de déploiement
+                deploySolutionBtn.disabled = false;
+                deploySolutionBtn.dataset.solutionId = solutionId;
+                
+                // Afficher un message de confirmation
+                const confirmationDiv = document.createElement('div');
+                confirmationDiv.className = 'solution-selected';
+                confirmationDiv.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <p>Solution <strong>${solution.name}</strong> sélectionnée.</p>
+                    <p>Prêt à déployer ?</p>
+                `;
+                transformationOptions.appendChild(confirmationDiv);
+            }
+            
+            // Déployer une solution
+            function deploySolution() {
+                if (!selectedZone || !selectedSolution) {
+                    alert('Sélectionne d\'abord une zone et une solution !');
+                    return;
+                }
+                
+                const solutionId = selectedSolution.id;
+                const solution = selectedSolution;
+                
+                // Vérifier les ressources une dernière fois
+                if (solution.cost > resources.budget || 
+                    solution.team > resources.team || 
+                    solution.time > resources.time) {
+                    alert('Ressources insuffisantes !');
+                    return;
+                }
+                
+                // Consommer les ressources
+                resources.budget -= solution.cost;
+                resources.team -= solution.team;
+                resources.time -= solution.time;
+                
+                // Ajouter la transformation
+                transformedZones.push({
+                    zoneId: selectedZone,
+                    solutionId: solution.id,
+                    solutionName: solution.name,
+                    timestamp: new Date().toISOString()
+                });
+                
+                // Ajouter l'impact collectif
+                collectiveImpact.energy += solution.impact.energy;
+                collectiveImpact.equipment += solution.impact.equipment;
+                collectiveImpact.people += solution.impact.people;
+                communitySeeds += solution.impact.seeds;
+                
+                // Ajouter des graines personnelles
+                addSeeds(solution.impact.seeds * 2);
+                
+                // Mettre à jour l'affichage
+                updateResourcesDisplay();
+                updateCollectiveImpact();
+                updateZonesStatus();
+                updateTreeVisualization();
+                
+                // Ajouter une contribution
+                addCommunityContribution(
+                    `Transformation de ${selectedZone} avec ${solution.name}`,
+                    solution.impact.seeds
+                );
+                
+                // Afficher un message de succès
+                transformationOptions.innerHTML = `
+                    <div class="solution-deployed">
+                        <i class="fas fa-rocket"></i>
+                        <h4>Solution déployée avec succès !</h4>
+                        <p>${solution.name} a été installée dans la zone ${selectedZone}.</p>
+                        <div class="deployment-results">
+                            <p><i class="fas fa-bolt"></i> ${solution.impact.energy} kWh économisés par an</p>
+                            <p><i class="fas fa-seedling"></i> +${solution.impact.seeds * 2} graines collectées</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Réinitialiser la sélection
+                selectedSolution = null;
+                
+                // Désactiver le bouton
+                deploySolutionBtn.disabled = true;
+                
+                // Sauvegarder l'état
+                saveState();
+                
+                // Vérifier la progression du chapitre
+                updateChapterProgress();
+                
+                // Vérifier si toutes les zones sont transformées
+                checkAllZonesTransformed();
+            }
+            
+            // Consulter la communauté
+            function consultCommunity() {
+                if (!selectedZone) {
+                    alert('Sélectionne d\'abord une zone !');
+                    return;
+                }
+                
+                const solutions = zoneSolutions[selectedZone];
+                let advice = '';
+                
+                // Analyser les ressources et donner des conseils
+                if (resources.budget < 1000) {
+                    advice = 'Budget limité : privilégie les solutions à faible coût comme les logiciels libres ou les petits aménagements.';
+                } else if (resources.team < 2) {
+                    advice = 'Équipe réduite : concentre-toi sur des solutions simples à déployer ou cherche des volontaires dans la communauté.';
+                } else if (resources.time < 3) {
+                    advice = 'Temps limité : choisis des solutions rapides à mettre en œuvre, quitte à les compléter plus tard.';
+                } else {
+                    advice = 'Tu as de bonnes ressources ! N\'hésite pas à envisager des transformations plus ambitieuses.';
+                }
+                
+                // Afficher l'avis de la communauté
+                transformationOptions.innerHTML += `
+                    <div class="community-advice">
+                        <i class="fas fa-comments"></i>
+                        <h4>Avis de la communauté NIRD</h4>
+                        <p>${advice}</p>
+                        <p>Pour cette zone, la communauté recommande :</p>
+                        <ul>
+                            ${solutions.map(s => `<li><strong>${s.name}</strong> - ${s.description.substring(0, 60)}...</li>`).join('')}
+                        </ul>
+                        <p class="advice-note"><i class="fas fa-lightbulb"></i> Conseil : Choisis la solution qui correspond le mieux à tes priorités (économie, formation, équipement).</p>
+                    </div>
+                `;
+                
+                // Ajouter des graines pour avoir consulté la communauté
+                addSeeds(10);
+            }
+            
+            // Ajouter une contribution communautaire
+            function addCommunityContribution(description, seeds) {
+                const contributionsList = document.getElementById('contributionsList');
+                const contribution = document.createElement('div');
+                contribution.className = 'contribution';
+                contribution.innerHTML = `
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <p class="contribution-desc">${description}</p>
+                        <p class="contribution-meta">
+                            <i class="fas fa-seedling"></i> +${seeds} graines • 
+                            <i class="fas fa-clock"></i> ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </p>
+                    </div>
+                `;
+                contributionsList.prepend(contribution);
+                
+                // Limiter à 10 contributions visibles
+                if (contributionsList.children.length > 10) {
+                    contributionsList.removeChild(contributionsList.lastChild);
+                }
+            }
+            
+            // Charger les contributions de la communauté
+            function loadCommunityContributions() {
+                // Contributions par défaut
+                const defaultContributions = [
+                    { desc: "Marie a migré 15 postes vers Linux", seeds: 75 },
+                    { desc: "Le club éco a reconditionné 8 ordinateurs", seeds: 60 },
+                    { desc: "Formation à la sobriété numérique pour 30 élèves", seeds: 45 },
+                    { desc: "Installation de serveur virtualisé", seeds: 50 },
+                    { desc: "Création de ressources éducatives libres", seeds: 40 }
+                ];
+                
+                defaultContributions.forEach(contribution => {
+                    addCommunityContribution(contribution.desc, contribution.seeds);
+                });
+            }
+            
+            // Mettre à jour la visualisation de l'arbre
+            function updateTreeVisualization() {
+                const treeFoliage = document.getElementById('treeFoliage');
+                treeFoliage.innerHTML = '';
+                
+                // Nombre de feuilles proportionnel aux graines
+                const leafCount = Math.min(Math.floor(communitySeeds / 10), 100);
+                
+                for (let i = 0; i < leafCount; i++) {
+                    const leaf = document.createElement('div');
+                    leaf.className = 'tree-leaf';
+                    leaf.style.left = `${Math.random() * 80 + 10}%`;
+                    leaf.style.top = `${Math.random() * 60 + 20}%`;
+                    leaf.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    leaf.style.backgroundColor = `hsl(${100 + Math.random() * 60}, ${70 + Math.random() * 20}%, ${40 + Math.random() * 20}%)`;
+                    treeFoliage.appendChild(leaf);
+                }
+                
+                // Taille de l'arbre proportionnelle à l'impact
+                const treeBase = document.querySelector('.tree-base');
+                const impactTotal = collectiveImpact.energy + collectiveImpact.equipment * 100 + collectiveImpact.people * 10;
+                const treeScale = 1 + (impactTotal / 10000);
+                treeBase.style.transform = `scale(${treeScale})`;
+            }
+            
+            // Mettre à jour la progression du chapitre
+            function updateChapterProgress() {
+    // Vérifier d'abord si la présentation a été validée
+    const presentationValidated = localStorage.getItem('nirdPresentation') && 
+                                  JSON.parse(localStorage.getItem('nirdPresentation')).validated;
+    
+    if (presentationValidated) {
+        // Si la présentation est validée, progression à 100%
+        const progress = 100;
+        document.getElementById('chapterProgressFill').style.width = '100%';
+        document.getElementById('chapterProgress').textContent = '100%';
+        
+        // Activer le lien vers communaute.html
+        if (completeChapterBtn) {
+            completeChapterBtn.classList.add('active');
+            completeChapterBtn.classList.add('pulse');
+        }
+        
+        return progress;
+    }
+    
+    // Sinon, calculer la progression basée sur les zones transformées
+    const totalZones = Object.keys(zoneSolutions).length;
+    
+    // Ajuster pour que la progression soit plus progressive
+    let progress = 0;
+    
+    if (transformedZones.length > 0) {
+        // 20% par zone transformée (maximum 80% avec 4 zones)
+        progress = Math.min(transformedZones.length * 20, 80);
+    }
+    
+    document.getElementById('chapterProgressFill').style.width = `${progress}%`;
+    document.getElementById('chapterProgress').textContent = `${Math.round(progress)}%`;
+    
+    // Activer le lien si au moins 3 zones sont transformées
+    if (transformedZones.length >= 3) {
+        if (completeChapterBtn) {
+            completeChapterBtn.classList.add('active');
+            completeChapterBtn.classList.add('pulse');
+        }
+    } else {
+        if (completeChapterBtn) {
+            completeChapterBtn.classList.remove('active');
+            completeChapterBtn.classList.remove('pulse');
+        }
+    }
+    
+    return progress;
+}
+            
+            // Vérifier si toutes les zones sont transformées
+            function checkAllZonesTransformed() {
+                const totalZones = Object.keys(zoneSolutions).length;
+                if (transformedZones.length === totalZones) {
+                    // Donner un badge spécial
+                    addBadge('Maître Architecte de la Transition');
+                    
+                    // Afficher un message spécial
+                    transformationOptions.innerHTML += `
+                        <div class="all-zones-transformed">
+                            <i class="fas fa-crown"></i>
+                            <h4>Incroyable !</h4>
+                            <p>Tu as transformé toutes les zones de l'établissement !</p>
+                            <p>Tu es maintenant prêt(e) à terminer l'aventure et à devenir un Architecte de la Transition certifié.</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Terminer le chapitre et afficher la cérémonie
+            function completeChapter() {
+                // Calculer le grade final
+                const seeds = getSeedCount();
+                let finalGrade = "Apprenti Éconumérique";
+                if (seeds >= 50) finalGrade = "Bricoleur des Communs";
+                if (seeds >= 100) finalGrade = "Ambassadeur Libre";
+                if (seeds >= 200) finalGrade = "Architecte de la Transition";
+                
+                // Calculer l'impact final
+                const co2Saved = Math.floor(collectiveImpact.energy * 0.3); // Estimation : 0.3kg CO2 par kWh
+                
+                // Mettre à jour la cérémonie
+                document.getElementById('finalGrade').textContent = finalGrade;
+                document.getElementById('finalSeeds').textContent = seeds;
+                document.getElementById('finalImpact').textContent = `${co2Saved} kg CO2 économisé`;
+                
+                // Afficher la cérémonie
+                completionCeremony.style.display = 'block';
+                
+                // Marquer le chapitre comme complété
+                completeChapter(4);
+                
+                // Ajouter un badge spécial
+                addBadge('Résistant Numérique Certifié');
+                
+                // Ajouter un grand nombre de graines pour la fin
+                addSeeds(100);
+                
+                // Sauvegarder l'état final
+                saveState();
+                
+                // Faire défiler jusqu'à la cérémonie
+                completionCeremony.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Configurer le constructeur de présentation
+           
+    function setupPresentationBuilder() {
+    const validateBtn = document.getElementById('validatePresentationBtn');
+    
+    if (!validateBtn) return;
+    
+    validateBtn.addEventListener('click', function() {
+        // Récupérer le contenu des slides
+        const slide1 = document.querySelector('#slide1 textarea').value;
+        const slide2 = document.querySelector('#slide2 textarea').value;
+        const slide3 = document.querySelector('#slide3 textarea').value;
+        const slide4 = document.querySelector('#slide4 textarea').value;
+        
+        // Vérifier que toutes les slides sont remplies
+        if (!slide1 || !slide2 || !slide3 || !slide4) {
+            alert('Complète toutes les slides avant de valider !');
+            return;
+        }
+        
+        // Donner des récompenses
+        addSeeds(50);
+        
+        // Ajouter une contribution
+        addCommunityContribution('Présentation finale pour le conseil d\'administration complétée', 50);
+        
+        // Désactiver le bouton
+        this.disabled = true;
+        this.innerHTML = '<i class="fas fa-check-double"></i> Présentation validée !';
+        
+        // Sauvegarder la présentation AVEC le statut validé
+        const presentationData = {
+            slide1, slide2, slide3, slide4,
+            validated: true,
+            validatedAt: new Date().toISOString()
+        };
+        localStorage.setItem('nirdPresentation', JSON.stringify(presentationData));
+        
+        // Mettre à jour la progression immédiatement
+        updateChapterProgress();
+        
+        // Sauvegarder l'état global
+        saveState();
+        
+        alert('Présentation validée ! +50 graines. La progression est maintenant à 100% !');
+    });
+    
+    // Vérifier si la présentation est déjà validée au chargement
+    const savedPresentation = localStorage.getItem('nirdPresentation');
+    if (savedPresentation) {
+        try {
+            const presentation = JSON.parse(savedPresentation);
+            if (presentation.validated) {
+                // Si déjà validée, désactiver le bouton et mettre à jour le texte
+                validateBtn.disabled = true;
+                validateBtn.innerHTML = '<i class="fas fa-check-double"></i> Présentation validée !';
+                
+                // Pré-remplir les slides
+                if (presentation.slide1) document.querySelector('#slide1 textarea').value = presentation.slide1;
+                if (presentation.slide2) document.querySelector('#slide2 textarea').value = presentation.slide2;
+                if (presentation.slide3) document.querySelector('#slide3 textarea').value = presentation.slide3;
+                if (presentation.slide4) document.querySelector('#slide4 textarea').value = presentation.slide4;
+            }
+        } catch (e) {
+            console.error('Erreur lors du chargement de la présentation:', e);
+        }
+    }
+}
+            
+            // Configurer les actions de la cérémonie
+            function setupCeremonyActions() {
+                document.getElementById('shareAchievementBtn').addEventListener('click', function() {
+                    const seeds = getSeedCount();
+                    const grade = document.getElementById('finalGrade').textContent;
+                    const impact = document.getElementById('finalImpact').textContent;
+                    
+                    const shareText = `Je viens de terminer l'aventure NIRD et je suis maintenant ${grade} ! 🎉\n\nJ'ai collecté ${seeds} graines numériques et contribué à économiser ${impact}. 🌱\n\nRejoins la résistance numérique sur #NIRD !`;
+                    
+                    if (navigator.share) {
+                        navigator.share({
+                            title: 'Je suis un Résistant Numérique NIRD !',
+                            text: shareText,
+                            url: window.location.href
+                        });
+                    } else {
+                        prompt('Copie ce texte pour partager ton achievement :', shareText);
+                    }
+                });
+                
+                document.getElementById('downloadCertificatBtn').addEventListener('click', function() {
+                    // Créer un certificat simple
+                    const certificat = `
+                        <!DOCTYPE html>
+                        <html>
+                        <head>
+                            <title>Certificat NIRD</title>
+                            <style>
+                                body { 
+                                    font-family: 'Space Grotesk', sans-serif; 
+                                    text-align: center; 
+                                    padding: 50px; 
+                                    background: linear-gradient(135deg, #1a1a2e, #2ecc71);
+                                    color: white;
+                                }
+                                .certificat {
+                                    background: white;
+                                    color: #1a1a2e;
+                                    padding: 40px;
+                                    border-radius: 20px;
+                                    max-width: 800px;
+                                    margin: 0 auto;
+                                    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+                                }
+                                h1 { color: #2ecc71; }
+                                .grade { font-size: 2em; color: #3498db; }
+                                .signature { margin-top: 50px; }
+                            </style>
+                        </head>
+                        <body>
+                            <div class="certificat">
+                                <h1>Certificat de Résistant Numérique</h1>
+                                <p>Décerné à</p>
+                                <h2>${localStorage.getItem('nirdUserName') || 'Résistant NIRD'}</h2>
+                                <p>pour avoir complété avec succès la formation</p>
+                                <p class="grade">${document.getElementById('finalGrade').textContent}</p>
+                                <p>et contribué à la transition numérique écoresponsable.</p>
+                                <p>${new Date().toLocaleDateString('fr-FR', { 
+                                    year: 'numeric', 
+                                    month: 'long', 
+                                    day: 'numeric' 
+                                })}</p>
+                                <div class="signature">
+                                    <p>La Communauté NIRD</p>
+                                </div>
+                            </div>
+                        </body>
+                        </html>
+                    `;
+                    
+                    // Ouvrir le certificat dans une nouvelle fenêtre pour impression
+                    const win = window.open('', '_blank');
+                    win.document.write(certificat);
+                    win.document.close();
+                    win.focus();
+                    
+                    // Donner des graines bonus
+                    addSeeds(25);
+                });
+            }
+            
+            // Fonctions utilitaires (si elles ne sont pas dans progression.js)
+            function addSeeds(amount) {
+                let seeds = parseInt(localStorage.getItem('nirdSeeds') || '0');
+                seeds += amount;
+                localStorage.setItem('nirdSeeds', seeds.toString());
+                
+                // Mettre à jour l'affichage
+                const seedCount = document.getElementById('seedCount');
+                if (seedCount) {
+                    seedCount.textContent = seeds;
+                }
+                
+                // Mettre à jour le grade
+                updateUserRank();
+            }
+            
+            function getSeedCount() {
+                return localStorage.getItem('nirdSeeds') || '0';
+            }
+            
+            function addBadge(badgeName) {
+                // Simuler l'ajout d'un badge
+                console.log(`Badge obtenu: ${badgeName}`);
+                // Tu peux stocker les badges dans localStorage si tu veux
+                const badges = JSON.parse(localStorage.getItem('nirdBadges') || '[]');
+                if (!badges.includes(badgeName)) {
+                    badges.push(badgeName);
+                    localStorage.setItem('nirdBadges', JSON.stringify(badges));
+                }
+            }
+            
+            function updateUserRank() {
+                const userRank = document.getElementById('userRank');
+                let seeds = parseInt(localStorage.getItem('nirdSeeds') || '0');
+                
+                let rank = "Apprenti Éconumérique";
+                if (seeds >= 50) rank = "Bricoleur des Communs";
+                if (seeds >= 100) rank = "Ambassadeur Libre";
+                if (seeds >= 200) rank = "Architecte de la Transition";
+                if (seeds >= 500) rank = "Architecte des Solutions";
+                
+                if (userRank) {
+                    userRank.textContent = rank;
+                }
+            }
+            
+            function completeChapter(chapterNumber) {
+                localStorage.setItem(`chapter${chapterNumber}Unlocked`, 'true');
+            }
+            
+            function loadProgression() {
+                // Charger les graines
+                const seedCount = document.getElementById('seedCount');
+                if (seedCount) {
+                    seedCount.textContent = localStorage.getItem('nirdSeeds') || '0';
+                }
+                
+                // Mettre à jour le grade
+                updateUserRank();
+            }
+            
+            // Initialiser la page
+            function initPage() {
+    console.log('Initialisation du chapitre 4...');
+    
+    // Charger l'état sauvegardé
+    loadSavedState();
+    
+    // Configurer les événements des zones
+    const schoolZones = document.querySelectorAll('.school-zone');
+    console.log('Zones trouvées:', schoolZones.length);
+    
+    schoolZones.forEach(zone => {
+        zone.addEventListener('click', function() {
+            console.log('Zone cliquée:', this.dataset.zone);
+            const zoneId = this.dataset.zone;
+            showZoneOptions(zoneId);
+        });
+    });
+    
+    // Configurer les boutons
+    deploySolutionBtn.addEventListener('click', deploySolution);
+    consultCommunityBtn.addEventListener('click', consultCommunity);
+    
+    // Ne PAS ajouter d'événement click sur completeChapterBtn car c'est un lien
+    
+    // Configurer le constructeur de présentation
+    setupPresentationBuilder();
+    
+    // Configurer les actions de la cérémonie
+    setupCeremonyActions();
+    
+    // Configurer le bouton de sauvegarde
+    const saveBtn = document.getElementById('saveProgressBtn');
+    if (saveBtn) {
+        saveBtn.addEventListener('click', function() {
+            saveState();
+            this.innerHTML = '<i class="fas fa-check"></i> Sauvegardé !';
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-save"></i> Sauvegarder';
+            }, 2000);
+        });
+    }
+    
+    // Afficher les options de la première zone
+    showZoneOptions('salle-info');
+    
+    // Mettre à jour la progression du chapitre
+    updateChapterProgress(); // ← CETTE LIGNE EST IMPORTANTE !
+    
+    // Initialiser l'arbre
+    updateTreeVisualization();
+    
+    console.log('Chapitre 4 initialisé avec succès');
+}
+            
+            // Démarrer l'initialisation
+            initPage();
+        });
+    </script>
+    
+    <style>
+        /* Styles spécifiques au chapitre 4 */
+        .school-map-game {
+            margin: 2rem 0;
+        }
+        
+        .school-map-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        @media (max-width: 900px) {
+            .school-map-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .school-map {
+            position: relative;
+            height: 500px;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid rgba(52, 152, 219, 0.5);
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .school-zone {
+            position: absolute;
+            background-color: rgba(52, 152, 219, 0.2);
+            border: 2px solid var(--nird-blue);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+        
+        .school-zone:hover {
+            background-color: rgba(52, 152, 219, 0.3);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        
+        .school-zone.transformed {
+            background-color: rgba(46, 204, 113, 0.3);
+            border-color: var(--nird-green);
+        }
+        
+        .zone-label {
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 5px;
+            color: var(--nird-dark);
+        }
+        
+        .zone-status {
+            font-size: 0.8rem;
+            color: var(--nird-red);
+            text-align: center;
+        }
+        
+        .transformation-panel {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .transformation-progress {
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+        }
+        
+        .progress-value {
+            font-weight: 600;
+            color: var(--nird-green);
+        }
+        
+        .transformation-options {
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+        
+        .solution-option {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .solution-option.unavailable {
+            opacity: 0.6;
+        }
+        
+        .solution-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .solution-cost {
+            font-weight: 600;
+            color: var(--nird-yellow);
+        }
+        
+        .solution-requirements {
+            display: flex;
+            gap: 15px;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+        }
+        
+        .solution-impact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+        }
+        
+        .solution-impact span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .select-solution-btn {
+            width: 100%;
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--nird-green);
+            border: none;
+            padding: 0.7rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .select-solution-btn:hover {
+            background-color: rgba(46, 204, 113, 0.4);
+        }
+        
+        .solution-unavailable {
+            text-align: center;
+            color: var(--nird-red);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .zone-completed, .solution-selected, .solution-deployed, .community-advice, .all-zones-transformed {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .zone-completed {
+            background-color: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+        
+        .solution-selected {
+            background-color: rgba(241, 196, 15, 0.1);
+            border: 1px solid rgba(241, 196, 15, 0.3);
+        }
+        
+        .solution-deployed {
+            background-color: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+        
+        .community-advice {
+            background-color: rgba(155, 89, 182, 0.1);
+            border: 1px solid rgba(155, 89, 182, 0.3);
+            text-align: left;
+        }
+        
+        .community-advice ul {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .community-advice li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .all-zones-transformed {
+            background-color: rgba(241, 196, 15, 0.1);
+            border: 1px solid rgba(241, 196, 15, 0.3);
+        }
+        
+        .resource-management {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+        }
+        
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        @media (max-width: 600px) {
+            .resources {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .resource {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .resource i {
+            color: var(--nird-blue);
+        }
+        
+        .resource-value {
+            font-weight: 600;
+            color: var(--nird-green);
+        }
+        
+        .action-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        /* Arbre des graines communautaire */
+        .community-seed-tree {
+            margin: 3rem 0;
+        }
+        
+        .tree-growth-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        @media (max-width: 900px) {
+            .tree-growth-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .tree-visual {
+            position: relative;
+            height: 400px;
+            background-color: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        
+        .tree-base {
+            position: relative;
+            transition: transform 1s ease;
+        }
+        
+        .tree-trunk {
+            width: 80px;
+            height: 250px;
+            background: linear-gradient(to right, #8B4513, #A0522D);
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .tree-roots {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 40px;
+            background: linear-gradient(to top, #8B4513, #A0522D);
+            border-radius: 50% 50% 0 0;
+            clip-path: ellipse(50% 40% at 50% 100%);
+        }
+        
+        .tree-foliage {
+            position: absolute;
+            bottom: 250px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 200px;
+        }
+        
+        .tree-leaf {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50% 0 50% 50%;
+            transform-origin: center;
+            opacity: 0.8;
+        }
+        
+        .tree-seeds-count {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: var(--nird-green);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tree-stats {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        
+        .collective-impact {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        @media (max-width: 600px) {
+            .collective-impact {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .impact-stat {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+        }
+        
+        .impact-stat i {
+            font-size: 2rem;
+            color: var(--nird-green);
+        }
+        
+        .impact-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--nird-light);
+        }
+        
+        .impact-label {
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+        }
+        
+        .community-contributions {
+            margin-top: 2rem;
+        }
+        
+        .contributions-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+        
+        .contribution {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .contribution:last-child {
+            border-bottom: none;
+        }
+        
+        .contribution i {
+            font-size: 1.5rem;
+            color: var(--nird-blue);
+            margin-top: 3px;
+        }
+        
+        .contribution-desc {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .contribution-meta {
+            font-size: 0.8rem;
+            color: var(--nird-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Plan d'action final */
+        .final-action-plan {
+            margin: 2rem 0;
+        }
+        
+        .planning-board {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        @media (max-width: 900px) {
+            .planning-board {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .timeline, .stakeholders {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        
+        .timeline-steps {
+            margin-top: 1rem;
+        }
+        
+        .timeline-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .timeline-step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-week {
+            font-weight: 600;
+            color: var(--nird-blue);
+            min-width: 60px;
+        }
+        
+        .stakeholder-list {
+            margin-top: 1rem;
+        }
+        
+        .stakeholder {
+            margin-bottom: 0.8rem;
+        }
+        
+        .stakeholder label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .stakeholder input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        
+        .final-challenge {
+            background-color: rgba(155, 89, 182, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(155, 89, 182, 0.3);
+        }
+        
+        .presentation-builder {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        @media (max-width: 600px) {
+            .presentation-builder {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .slide {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .slide h4 {
+            margin-bottom: 0.5rem;
+            color: var(--nird-light);
+        }
+        
+        .slide textarea {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            padding: 0.8rem;
+            color: var(--nird-light);
+            font-family: 'Space Grotesk', sans-serif;
+            resize: vertical;
+        }
+        
+        /* Cérémonie de fin */
+        .completion-ceremony {
+            background: linear-gradient(135deg, #1a1a2e, #2ecc71);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+        
+        .ceremony-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .ceremony-icon {
+            font-size: 4rem;
+            color: var(--nird-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .ceremony-subtitle {
+            font-size: 1.2rem;
+            color: var(--nird-light);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        @media (max-width: 600px) {
+            .achievements {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .achievement {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+        
+        .achievement i {
+            font-size: 2.5rem;
+            color: var(--nird-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .achievement h3 {
+            font-size: 1.1rem;
+            color: var(--nird-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--nird-green);
+        }
+        
+        .final-message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 2rem 0;
+            color: var(--nird-light);
+            opacity: 0.9;
+        }
+        
+        .ceremony-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .next-chapter#completeChapterBtn {
+            background: linear-gradient(135deg, var(--nird-green), var(--nird-yellow));
+            color: var(--nird-dark);
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .next-chapter#completeChapterBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .next-chapter#completeChapterBtn.pulse {
+            animation: pulse-btn 1.5s infinite;
+        }
+    </style>
+</body>
+</html>

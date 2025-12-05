@@ -1,0 +1,130 @@
+{
+  "statistics": {
+    "totalMembers": 1247,
+    "activeThisWeek": 342,
+    "totalSchools": 89,
+    "countries": 12,
+    "totalSeeds": 52410,
+    "totalImpact": {
+      "energy": 124500,
+      "co2": 37350,
+      "waste": 14200,
+      "money": 87150,
+      "people": 2450
+    }
+  },
+  "schools": [
+    {
+      "id": "school_1",
+      "name": "Lycée du Numérique Vert",
+      "location": "Lille, France",
+      "members": 24,
+      "joined": "2023-09-15",
+      "achievements": [
+        "Migration complète vers Linux",
+        "Atelier de reconditionnement mensuel",
+        "Sensibilisation de 200 élèves"
+      ],
+      "impact": {
+        "energy": 4500,
+        "co2": 1350,
+        "equipment": 45
+      }
+    },
+    {
+      "id": "school_2",
+      "name": "Collège Éco-Tech",
+      "location": "Rennes, France",
+      "members": 18,
+      "joined": "2023-10-10",
+      "achievements": [
+        "Serveur alimenté au solaire",
+        "Club éco-numérique actif",
+        "Partenariat avec une ressourcerie"
+      ],
+      "impact": {
+        "energy": 3200,
+        "co2": 960,
+        "equipment": 32
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "project_1",
+      "title": "Salle Linux au Collège Descartes",
+      "description": "Migration de 25 postes vers Ubuntu. Économie: 1200€/an en licences.",
+      "author": "Marie, prof de maths",
+      "school": "Collège Descartes",
+      "date": "2024-01-15",
+      "category": "migration",
+      "difficulty": "medium",
+      "resources": ["Ubuntu 22.04", "Guide de migration", "Liste de logiciels équivalents"],
+      "impact": {
+        "financial": 1200,
+        "technical": "Amélioration des performances",
+        "educational": "Autonomie des élèves"
+      },
+      "likes": 42,
+      "comments": 8
+    },
+    {
+      "id": "project_2",
+      "title": "Atelier Reconditionnement",
+      "description": "15 ordinateurs remis en état par les élèves. 500kg de déchets évités.",
+      "author": "Club éco-durable",
+      "school": "Lycée Professionnel",
+      "date": "2024-02-20",
+      "category": "reconditioning",
+      "difficulty": "hard",
+      "resources": ["Guide de reconditionnement", "Liste de pièces", "Outils nécessaires"],
+      "impact": {
+        "environmental": "500kg de déchets évités",
+        "social": "Équipements redistribués à des familles",
+        "educational": "Compétences techniques acquises"
+      },
+      "likes": 67,
+      "comments": 12
+    }
+  ],
+  "resources": {
+    "guides": [
+      {
+        "id": "guide_1",
+        "title": "Guide de migration vers Linux",
+        "description": "Tutoriel complet pour migrer une salle informatique scolaire",
+        "author": "Communauté NIRD",
+        "category": "migration",
+        "difficulty": "beginner",
+        "file": "guide-migration-linux.pdf",
+        "downloads": 245
+      },
+      {
+        "id": "guide_2",
+        "title": "Manuel de reconditionnement",
+        "description": "Comment redonner vie à du vieux matériel informatique",
+        "author": "Atelier Reconditionnement",
+        "category": "hardware",
+        "difficulty": "intermediate",
+        "file": "manuel-reconditionnement.pdf",
+        "downloads": 189
+      }
+    ],
+    "tools": [
+      {
+        "id": "tool_1",
+        "name": "Calculateur d'économie énergétique",
+        "description": "Calcule les économies réalisables par tes actions",
+        "url": "/tools/energy-calculator",
+        "category": "calculation"
+      },
+      {
+        "id": "tool_2",
+        "name": "Générateur de plan de transition",
+        "description": "Aide à élaborer un plan de transition numérique",
+        "url": "/tools/transition-planner",
+        "category": "planning"
+      }
+    ]
+  }
+}

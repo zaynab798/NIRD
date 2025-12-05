@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIRD - L'Éveil Numérique</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chapters.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Écran de chargement -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="logo">
+                <i class="fas fa-leaf logo-icon"></i>
+                <h1>NIRD</h1>
+            </div>
+            <p class="loading-text">Chargement de la résistance numérique...</p>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container principal -->
+    <div class="container" id="mainContainer" style="display: none;">
+        <!-- En-tête -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-leaf logo-icon"></i>
+                <h1>NIRDWORLD - L'Éveil Numérique</h1>
+            </div>
+            <p class="tagline">La résistance numérique écoresponsable</p>
+            
+            <!-- Barre de progression globale -->
+            <div class="global-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="globalProgressFill"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="progressPercentage">0%</span>
+                    <span>• Grade: <span id="userRank">Apprenti Éconumérique</span></span>
+                    <span>• Graines: <span id="seedCount">0</span> <i class="fas fa-seedling"></i></span>
+                </div>
+            </div>
+            
+            <!-- Navigation principale -->
+            <nav class="main-nav">
+                <a href="index.html" class="nav-btn active">
+                    <i class="fas fa-home"></i> Accueil
+                </a>
+                <a href="chapitre1.html" class="nav-btn" id="chap1Btn">
+                    <i class="fas fa-bolt"></i> Chapitre 1
+                </a>
+                <a href="chapitre2.html" class="nav-btn locked" id="chap2Btn">
+                    <i class="fas fa-tools"></i> Chapitre 2
+                </a>
+                <a href="chapitre3.html" class="nav-btn locked" id="chap3Btn">
+                    <i class="fas fa-map"></i> Chapitre 3
+                </a>
+                <a href="chapitre4.html" class="nav-btn locked" id="chap4Btn">
+                    <i class="fas fa-users"></i> Chapitre 4
+                </a>
+                <a href="communaute.html" class="nav-btn">
+                    <i class="fas fa-globe"></i> Communauté
+                </a>
+            </nav>
+        </header>
+
+        <!-- Contenu de la page d'accueil -->
+        <main class="chapter-content intro-page">
+            <div class="welcome-message">
+                <h1 class="chapter-title">L'Appel à la Résistance</h1>
+                <p class="chapter-subtitle">Notre école est infiltrée. Rejoins la Résistance NIRD.</p>
+                
+                <div class="mission-brief">
+                    <div class="mission-card">
+                        <i class="fas fa-exclamation-triangle mission-icon"></i>
+                        <h3>La Situation</h3>
+                        <p>Le numérique éducatif est devenu lourd, coûteux et peu responsable. Des serveurs énergivores, des logiciels propriétaires, du matériel jeté alors qu'il pourrait être reconditionné...</p>
+                    </div>
+                    
+                    <div class="mission-card">
+                        <i class="fas fa-crosshairs mission-icon"></i>
+                        <h3>Ta Mission</h3>
+                        <p>Devenir un Résistant Numérique et aider ton établissement à adopter une approche libre, responsable et durable du numérique. Chaque petit geste compte !</p>
+                    </div>
+                    
+                    <div class="mission-card">
+                        <i class="fas fa-medal mission-icon"></i>
+                        <h3>Les Récompenses</h3>
+                        <p>Débloque des compétences, gagne des "Grazines Numériques" et monte en grade dans la communauté NIRD. Ta progression sauvera des ressources et inspirera d'autres !</p>
+                    </div>
+                </div>
+                
+                <!-- Terminal interactif -->
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="terminal-title">terminal_nird://accueil</span>
+                    </div>
+                    <div class="terminal-body" id="terminalBody">
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">$</span>
+                            <span class="terminal-text">Bienvenue, Résistant.</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">$</span>
+                            <span class="terminal-text">Chargement des principes NIRD...</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">$</span>
+                            <span class="terminal-text" id="terminalMessage">Système prêt. Appuie sur ENTER pour commencer.</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">$</span>
+                            <span class="terminal-input" id="terminalInput"></span>
+                            <span class="terminal-cursor">█</span>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="first-action">
+                    <h3>Premier geste de résistance :</h3>
+                    <p>Désactive les trackers qui ralentissent cette page et consomment de l'énergie inutilement.</p>
+                    <button class="action-btn" id="disableTrackersBtn">
+                        <i class="fas fa-shield-alt"></i> Désactiver les trackers
+                    </button>
+                    <p class="action-hint" id="actionHint">Appuie sur la touche ESPACE pour une action rapide</p>
+                </div>
+                
+                <div class="cta-section">
+                    <h2>Prêt à commencer l'aventure ?</h2>
+                    <p>Commence par le Chapitre 1 : "Le Laboratoire de la Sobriété"</p>
+                    <a href="chapitre1.html" class="start-btn" id="startAdventureBtn">
+                        <i class="fas fa-play"></i> Commencer la résistance
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NIRD - Numérique Libre, Responsable, Durable</h4>
+                    <p>Une initiative pour un numérique éducatif écoresponsable</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Les 3 piliers</h4>
+                    <ul>
+                        <li><i class="fas fa-handshake"></i> Inclusion</li>
+                        <li><i class="fas fa-balance-scale"></i> Responsabilité</li>
+                        <li><i class="fas fa-leaf"></i> Durabilité</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Suis ta progression</h4>
+                    <div class="progress-save">
+                        <button class="save-btn" id="saveProgressBtn">
+                            <i class="fas fa-save"></i> Sauvegarder
+                        </button>
+                        <p class="auto-save">Sauvegarde automatique activée</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 NIRD - L'Éveil Numérique | Conçu avec sobriété numérique</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/progression.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const terminalInput = document.getElementById('terminalInput');
+            const terminalMessage = document.getElementById('terminalMessage');
+            const disableTrackersBtn = document.getElementById('disableTrackersBtn');
+            const startAdventureBtn = document.getElementById('startAdventureBtn');
+            
+            let terminalText = "Système prêt. Appuie sur ENTER pour commencer.";
+            let index = 0;
+            
+            function typeTerminalText() {
+                if (index < terminalText.length) {
+                    terminalMessage.textContent = terminalText.substring(0, index + 1);
+                    index++;
+                    setTimeout(typeTerminalText, 50);
+                }
+            }
+            
+            setTimeout(typeTerminalText, 1000);
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    terminalMessage.textContent = "> Trackers détectés. Utilise le bouton ci-dessous pour les désactiver.";
+                    disableTrackersBtn.classList.add('pulse');
+                }
+                
+                if (e.key === ' ') {
+                    e.preventDefault();
+                    disableTrackersBtn.click();
+                }
+            });
+            
+            disableTrackersBtn.addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-check"></i> Trackers désactivés !';
+                this.classList.remove('pulse');
+                this.classList.add('success');
+                
+                terminalMessage.textContent = "> Succès ! Trackers désactivés. Économie : 0.7W. Page allégée de 15%.";
+                
+                unlockChapter(1);
+                
+                addSeeds(5);
+                
+                updateProgress();
+                
+                showSuccessAnimation();
+            });
+            
+            checkProgression();
+            
+            function unlockChapter(chapterNumber) {
+                const btn = document.getElementById(`chap${chapterNumber}Btn`);
+                if (btn) {
+                    btn.classList.remove('locked');
+                    localStorage.setItem(`chapter${chapterNumber}Unlocked`, 'true');
+                }
+            }
+            
+            function checkProgression() {
+                for (let i = 1; i <= 4; i++) {
+                    if (localStorage.getItem(`chapter${i}Unlocked`) === 'true') {
+                        unlockChapter(i);
+                    }
+                }
+            }
+            
+            function addSeeds(amount) {
+                let seeds = parseInt(localStorage.getItem('nirdSeeds') || '0');
+                seeds += amount;
+                localStorage.setItem('nirdSeeds', seeds.toString());
+                
+                const seedCount = document.getElementById('seedCount');
+                if (seedCount) {
+                    seedCount.textContent = seeds;
+                }
+            }
+            
+            function updateProgress() {
+                const progressFill = document.getElementById('globalProgressFill');
+                const progressPercentage = document.getElementById('progressPercentage');
+                
+                let unlockedChapters = 0;
+                for (let i = 1; i <= 4; i++) {
+                    if (localStorage.getItem(`chapter${i}Unlocked`) === 'true') {
+                        unlockedChapters++;
+                    }
+                }
+                
+                const progress = (unlockedChapters / 4) * 100;
+                
+                if (progressFill) {
+                    progressFill.style.width = `${progress}%`;
+                }
+                
+                if (progressPercentage) {
+                    progressPercentage.textContent = `${Math.round(progress)}%`;
+                }
+                
+                updateUserRank();
+            }
+            
+            function updateUserRank() {
+                const userRank = document.getElementById('userRank');
+                let seeds = parseInt(localStorage.getItem('nirdSeeds') || '0');
+                
+                let rank = "Apprenti Éconumérique";
+                if (seeds >= 50) rank = "Bricoleur des Communs";
+                if (seeds >= 100) rank = "Ambassadeur Libre";
+                if (seeds >= 200) rank = "Architecte de la Transition";
+                
+                if (userRank) {
+                    userRank.textContent = rank;
+                }
+            }
+            
+            function showSuccessAnimation() {
+                const animation = document.createElement('div');
+                animation.className = 'success-animation';
+                animation.innerHTML = '<i class="fas fa-check-circle"></i>';
+                document.body.appendChild(animation);
+                
+                setTimeout(() => {
+                    animation.remove();
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

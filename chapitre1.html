@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 1 : Le Laboratoire de la Sobriété | NIRD</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chapters.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header>
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-leaf logo-icon"></i>
+                    <h1>NIRD</h1>
+                </a>
+            </div>
+            <p class="tagline">Chapitre 1 : Le Laboratoire de la Sobriété</p>
+            
+            <!-- Barre de progression globale -->
+            <div class="global-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="globalProgressFill"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="progressPercentage">0%</span>
+                    <span>• Grade: <span id="userRank">Apprenti Éconumérique</span></span>
+                    <span>• Graines: <span id="seedCount">0</span> <i class="fas fa-seedling"></i></span>
+                </div>
+            </div>
+            
+            <!-- Navigation principale -->
+            <nav class="main-nav">
+                <a href="index.html" class="nav-btn">
+                    <i class="fas fa-home"></i> Accueil
+                </a>
+                <a href="chapitre1.html" class="nav-btn active">
+                    <i class="fas fa-bolt"></i> Chapitre 1
+                </a>
+                <a href="chapitre2.html" class="nav-btn locked" id="chap2Btn">
+                    <i class="fas fa-tools"></i> Chapitre 2
+                </a>
+                <a href="chapitre3.html" class="nav-btn locked" id="chap3Btn">
+                    <i class="fas fa-map"></i> Chapitre 3
+                </a>
+                <a href="chapitre4.html" class="nav-btn locked" id="chap4Btn">
+                    <i class="fas fa-users"></i> Chapitre 4
+                </a>
+                <a href="communaute.html" class="nav-btn">
+                    <i class="fas fa-globe"></i> Communauté
+                </a>
+            </nav>
+        </header>
+
+        <!-- Contenu du chapitre 1 -->
+        <main class="chapter-content">
+            <h1 class="chapter-title">Le Laboratoire de la Sobriété</h1>
+            <p class="chapter-subtitle">Scanne, analyse et optimise la consommation numérique de ton établissement</p>
+            
+            <!-- Introduction narrative -->
+            <div class="narrative">
+                <p>Tu arrives dans la salle informatique de l'école. Des dizaines d'ordinateurs sont allumés, des serveurs ronronnent dans le coin, et des lumières LED clignotent de partout.</p>
+                <p>Un message apparaît sur ton terminal : <em>"Énergie gaspillée détectée. Utilise le Scanner NIRD pour identifier les sources de consommation excessive."</em></p>
+            </div>
+            
+            <!-- Mini-jeu : Scanner énergétique -->
+            <div class="mini-game" id="energyScannerGame">
+                <h2><i class="fas fa-search"></i> Scanner Énergétique</h2>
+                <p>Fais glisser le scanner sur les différents appareils pour analyser leur consommation</p>
+                
+                <div class="game-area">
+                    <div class="scanner-container">
+                        <div class="scanner" id="scanner"></div>
+                        <div class="device" data-id="1" data-energy="120" data-optimized="60" data-name="Serveur vieux modèle">
+                            <i class="fas fa-server"></i>
+                            <span class="device-name">Serveur</span>
+                        </div>
+                        <div class="device" data-id="2" data-energy="80" data-optimized="20" data-name="Ordinateurs allumés la nuit">
+                            <i class="fas fa-desktop"></i>
+                            <span class="device-name">PC Bureau</span>
+                        </div>
+                        <div class="device" data-id="3" data-energy="60" data-optimized="15" data-name="Écrans en veille">
+                            <i class="fas fa-tv"></i>
+                            <span class="device-name">Écrans</span>
+                        </div>
+                        <div class="device" data-id="4" data-energy="40" data-optimized="5" data-name="Box internet non optimisée">
+                            <i class="fas fa-wifi"></i>
+                            <span class="device-name">Box Internet</span>
+                        </div>
+                        <div class="device" data-id="5" data-energy="30" data-optimized="2" data-name="Chargeurs branchés inutilement">
+                            <i class="fas fa-charging-station"></i>
+                            <span class="device-name">Chargeurs</span>
+                        </div>
+                    </div>
+                    
+                    <div class="scanner-results">
+                        <h3>Résultats du scan</h3>
+                        <div class="results-container" id="resultsContainer">
+                            <p class="no-results">Aucun appareil scanné. Fais glisser le scanner sur les appareils pour les analyser.</p>
+                        </div>
+                        
+                        <div class="energy-stats">
+                            <div class="stat-box">
+                                <h4>Consommation actuelle</h4>
+                                <div class="stat-value" id="currentEnergy">0 W</div>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Économie potentielle</h4>
+                                <div class="stat-value" id="potentialSavings">0 W</div>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Appareils optimisés</h4>
+                                <div class="stat-value" id="optimizedDevices">0/5</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-controls">
+                    <button class="action-btn" id="optimizeAllBtn">
+                        <i class="fas fa-magic"></i> Optimiser tous les appareils
+                    </button>
+                    <button class="action-btn secondary" id="resetScanBtn">
+                        <i class="fas fa-redo"></i> Réinitialiser le scan
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tableau comparatif -->
+            <div class="comparison-table">
+                <h2><i class="fas fa-balance-scale"></i> Impact de tes actions</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Avant</th>
+                            <th>Après</th>
+                            <th>Économie</th>
+                            <th>Équivalence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Éteindre les PC la nuit</td>
+                            <td>80W × 10h × 30j = 24kWh</td>
+                            <td>5W × 10h × 30j = 1.5kWh</td>
+                            <td>22.5kWh/mois</td>
+                            <td>≈ 150h de lampe LED</td>
+                        </tr>
+                        <tr>
+                            <td>Virtualiser le serveur</td>
+                            <td>120W × 24h × 30j = 86.4kWh</td>
+                            <td>60W × 24h × 30j = 43.2kWh</td>
+                            <td>43.2kWh/mois</td>
+                            <td>≈ 430 km en vélo électrique</td>
+                        </tr>
+                        <tr>
+                            <td>Désactiver veilles écrans</td>
+                            <td>60W × 18h × 30j = 32.4kWh</td>
+                            <td>15W × 18h × 30j = 8.1kWh</td>
+                            <td>24.3kWh/mois</td>
+                            <td>≈ 2 arbres plantés</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Défi complémentaire -->
+            <div class="challenge">
+                <h2><i class="fas fa-tasks"></i> Défi complémentaire</h2>
+                <p>Pour valider ce chapitre, complète au moins une action réelle dans ton établissement :</p>
+                
+                <div class="challenge-options">
+                    <div class="challenge-option">
+                        <input type="checkbox" id="challenge1" name="challenge" value="audit">
+                        <label for="challenge1">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Faire un audit énergétique d'une salle informatique</span>
+                        </label>
+                    </div>
+                    
+                    <div class="challenge-option">
+                        <input type="checkbox" id="challenge2" name="challenge" value="extinction">
+                        <label for="challenge2">
+                            <i class="fas fa-power-off"></i>
+                            <span>Mettre en place un protocole d'extinction des appareils</span>
+                        </label>
+                    </div>
+                    
+                    <div class="challenge-option">
+                        <input type="checkbox" id="challenge3" name="challenge" value="sensibilisation">
+                        <label for="challenge3">
+                            <i class="fas fa-bullhorn"></i>
+                            <span>Sensibiliser une classe à la sobriété numérique</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="action-btn" id="validateChallengeBtn">
+                    <i class="fas fa-check-circle"></i> Valider le défi
+                </button>
+            </div>
+            
+            <!-- Navigation entre chapitres -->
+            <div class="chapter-nav">
+                <a href="index.html" class="prev-chapter">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Retour à l'accueil</span>
+                </a>
+                
+                <div class="chapter-completion" id="chapterCompletion">
+                    <p>Progression du chapitre : <span id="chapterProgress">0%</span></p>
+                    <div class="mini-progress-bar">
+                        <div class="mini-progress-fill" id="chapterProgressFill"></div>
+                    </div>
+                </div>
+                
+                <a href="chapitre2.html" class="next-chapter locked" id="nextChapterBtn">
+                    <span>Chapitre 2 : La Forge des Communs</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+
+        <!-- Pied de page -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NIRD - Chapitre 1</h4>
+                    <p>Le Laboratoire de la Sobriété</p>
+                    <p>Objectif : Réduire la consommation énergétique du numérique éducatif</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Astuce du chapitre</h4>
+                    <p>Un ordinateur éteint mais branché consomme encore de l'énergie (0.5 à 3W). Utilise une multiprise avec interrupteur !</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Suis ta progression</h4>
+                    <div class="progress-save">
+                        <button class="save-btn" id="saveProgressBtn">
+                            <i class="fas fa-save"></i> Sauvegarder
+                        </button>
+                        <p class="auto-save">Progression sauvegardée automatiquement</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 NIRD - L'Éveil Numérique | Conçu avec sobriété numérique</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/progression.js"></script>
+    <script>
+        // Script spécifique au chapitre 1
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser la progression
+            loadProgression();
+            
+            // Vérifier si le chapitre est débloqué
+            if (localStorage.getItem('chapter1Unlocked') !== 'true') {
+                alert('Tu dois d\'abord terminer l\'introduction sur la page d\'accueil !');
+                window.location.href = 'index.html';
+            }
+            
+            // Variables du jeu
+            let scannedDevices = [];
+            let optimizedDevices = [];
+            let totalCurrentEnergy = 0;
+            let totalPotentialSavings = 0;
+            
+            // Éléments du DOM
+            const scanner = document.getElementById('scanner');
+            const devices = document.querySelectorAll('.device');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const currentEnergyEl = document.getElementById('currentEnergy');
+            const potentialSavingsEl = document.getElementById('potentialSavings');
+            const optimizedDevicesEl = document.getElementById('optimizedDevices');
+            const optimizeAllBtn = document.getElementById('optimizeAllBtn');
+            const resetScanBtn = document.getElementById('resetScanBtn');
+            const validateChallengeBtn = document.getElementById('validateChallengeBtn');
+            const nextChapterBtn = document.getElementById('nextChapterBtn');
+            const chapterProgressFill = document.getElementById('chapterProgressFill');
+            const chapterProgress = document.getElementById('chapterProgress');
+            
+            // Fonction pour mettre à jour les résultats du scan
+            function updateResults() {
+                // Calculer les totaux
+                totalCurrentEnergy = scannedDevices.reduce((sum, device) => sum + parseInt(device.dataset.energy), 0);
+                totalPotentialSavings = scannedDevices.reduce((sum, device) => {
+                    if (optimizedDevices.includes(device.dataset.id)) {
+                        return sum + (parseInt(device.dataset.energy) - parseInt(device.dataset.optimized));
+                    }
+                    return sum;
+                }, 0);
+                
+                // Mettre à jour l'affichage
+                currentEnergyEl.textContent = `${totalCurrentEnergy} W`;
+                potentialSavingsEl.textContent = `${totalPotentialSavings} W`;
+                optimizedDevicesEl.textContent = `${optimizedDevices.length}/${scannedDevices.length}`;
+                
+                // Mettre à jour les résultats détaillés
+                if (scannedDevices.length > 0) {
+                    resultsContainer.innerHTML = '';
+                    
+                    scannedDevices.forEach(device => {
+                        const isOptimized = optimizedDevices.includes(device.dataset.id);
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'result-item';
+                        resultItem.innerHTML = `
+                            <div class="result-header">
+                                <i class="fas ${device.querySelector('i').className.split(' ')[1]}"></i>
+                                <h4>${device.dataset.name}</h4>
+                                <span class="status ${isOptimized ? 'optimized' : 'not-optimized'}">
+                                    ${isOptimized ? '✓ Optimisé' : '✗ Non optimisé'}
+                                </span>
+                            </div>
+                            <div class="result-details">
+                                <p>Consommation: <span class="energy-before">${device.dataset.energy}W</span> 
+                                → <span class="energy-after">${isOptimized ? device.dataset.optimized : device.dataset.energy}W</span></p>
+                                <p>Économie potentielle: <span class="energy-saving">${device.dataset.energy - device.dataset.optimized}W</span></p>
+                            </div>
+                        `;
+                        resultsContainer.appendChild(resultItem);
+                    });
+                } else {
+                    resultsContainer.innerHTML = '<p class="no-results">Aucun appareil scanné. Fais glisser le scanner sur les appareils pour les analyser.</p>';
+                }
+                
+                // Mettre à jour la progression du chapitre
+                updateChapterProgress();
+            }
+            
+            // Fonction pour scanner un appareil
+            function scanDevice(device) {
+                if (!scannedDevices.includes(device)) {
+                    scannedDevices.push(device);
+                    
+                    // Animation de scan
+                    device.classList.add('scanned');
+                    setTimeout(() => {
+                        device.classList.remove('scanned');
+                        device.classList.add('scanned-permanent');
+                    }, 500);
+                    
+                    updateResults();
+                }
+            }
+            
+            // Fonction pour optimiser un appareil
+            function optimizeDevice(deviceId) {
+                if (!optimizedDevices.includes(deviceId)) {
+                    optimizedDevices.push(deviceId);
+                    
+                    // Trouver l'appareil dans le DOM et l'animer
+                    const deviceElement = document.querySelector(`.device[data-id="${deviceId}"]`);
+                    if (deviceElement) {
+                        deviceElement.classList.add('optimized');
+                    }
+                    
+                    updateResults();
+                    
+                    // Donner des graines
+                    addSeeds(10);
+                    
+                    // Vérifier si tous les appareils sont optimisés
+                    if (optimizedDevices.length === scannedDevices.length && scannedDevices.length > 0) {
+                        showSuccessMessage('Tous les appareils scannés sont optimisés !');
+                    }
+                }
+            }
+            
+            // Fonction pour optimiser tous les appareils
+            function optimizeAllDevices() {
+                scannedDevices.forEach(device => {
+                    optimizeDevice(device.dataset.id);
+                });
+                
+                // Donner un bonus de graines
+                addSeeds(20);
+                
+                showSuccessMessage('Tous les appareils ont été optimisés !');
+            }
+            
+            // Fonction pour réinitialiser le scan
+            function resetScan() {
+                scannedDevices = [];
+                optimizedDevices = [];
+                
+                // Réinitialiser les classes CSS
+                devices.forEach(device => {
+                    device.classList.remove('scanned-permanent');
+                    device.classList.remove('optimized');
+                });
+                
+                updateResults();
+            }
+            
+            // Fonction pour mettre à jour la progression du chapitre
+            function updateChapterProgress() {
+                // Calculer la progression basée sur les appareils scannés et optimisés
+                const totalDevices = 5; // Nombre total d'appareils dans le jeu
+                const progress = ((scannedDevices.length + optimizedDevices.length) / (totalDevices * 2)) * 100;
+                
+                // Mettre à jour la barre de progression
+                chapterProgressFill.style.width = `${progress}%`;
+                chapterProgress.textContent = `${Math.round(progress)}%`;
+                
+                // Débloquer le chapitre suivant si la progression est suffisante
+                if (progress >= 70) {
+                    unlockChapter(2);
+                    
+                    // Animer le bouton du chapitre suivant
+                    nextChapterBtn.classList.remove('locked');
+                    nextChapterBtn.classList.add('pulse');
+                }
+            }
+            
+            // Fonction pour valider le défi
+            function validateChallenge() {
+                const selectedChallenges = document.querySelectorAll('input[name="challenge"]:checked');
+                
+                if (selectedChallenges.length === 0) {
+                    alert('Sélectionne au moins un défi à valider !');
+                    return;
+                }
+                
+                // Donner des graines bonus
+                addSeeds(selectedChallenges.length * 15);
+                
+                // Afficher un message de succès
+                showSuccessMessage(`Défi validé ! +${selectedChallenges.length * 15} graines`);
+                
+                // Désactiver le bouton
+                validateChallengeBtn.innerHTML = '<i class="fas fa-check-circle"></i> Défi validé !';
+                validateChallengeBtn.disabled = true;
+                
+                // Sauvegarder la validation
+                localStorage.setItem('chapter1Challenge', 'completed');
+            }
+            
+            // Fonction pour afficher un message de succès
+            function showSuccessMessage(message) {
+                const successDiv = document.createElement('div');
+                successDiv.className = 'success-message';
+                successDiv.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                `;
+                
+                document.querySelector('.chapter-content').insertBefore(successDiv, document.querySelector('.challenge'));
+                
+                setTimeout(() => {
+                    successDiv.remove();
+                }, 5000);
+            }
+            
+            // Fonction pour ajouter des graines
+            function addSeeds(amount) {
+                let seeds = parseInt(localStorage.getItem('nirdSeeds') || '0');
+                seeds += amount;
+                localStorage.setItem('nirdSeeds', seeds.toString());
+                
+                // Mettre à jour l'affichage
+                const seedCount = document.getElementById('seedCount');
+                if (seedCount) {
+                    seedCount.textContent = seeds;
+                }
+                
+                // Mettre à jour le grade
+                updateUserRank();
+            }
+            
+            // Fonction pour mettre à jour le grade
+            function updateUserRank() {
+                const userRank = document.getElementById('userRank');
+                let seeds = parseInt(localStorage.getItem('nirdSeeds') || '0');
+                
+                let rank = "Apprenti Éconumérique";
+                if (seeds >= 50) rank = "Bricoleur des Communs";
+                if (seeds >= 100) rank = "Ambassadeur Libre";
+                if (seeds >= 200) rank = "Architecte de la Transition";
+                
+                if (userRank) {
+                    userRank.textContent = rank;
+                }
+            }
+            
+            // Fonction pour débloquer un chapitre
+            function unlockChapter(chapterNumber) {
+                const btn = document.getElementById(`chap${chapterNumber}Btn`);
+                if (btn) {
+                    btn.classList.remove('locked');
+                    localStorage.setItem(`chapter${chapterNumber}Unlocked`, 'true');
+                }
+                
+                // Mettre à jour la barre de progression globale
+                updateGlobalProgress();
+            }
+            
+            // Fonction pour mettre à jour la progression globale
+            function updateGlobalProgress() {
+                const progressFill = document.getElementById('globalProgressFill');
+                const progressPercentage = document.getElementById('progressPercentage');
+                
+                // Calculer la progression basée sur les chapitres débloqués
+                let unlockedChapters = 0;
+                for (let i = 1; i <= 4; i++) {
+                    if (localStorage.getItem(`chapter${i}Unlocked`) === 'true') {
+                        unlockedChapters++;
+                    }
+                }
+                
+                const progress = (unlockedChapters / 4) * 100;
+                
+                if (progressFill) {
+                    progressFill.style.width = `${progress}%`;
+                }
+                
+                if (progressPercentage) {
+                    progressPercentage.textContent = `${Math.round(progress)}%`;
+                }
+            }
+            
+            // Fonction pour charger la progression
+            function loadProgression() {
+                // Charger les graines
+                const seedCount = document.getElementById('seedCount');
+                if (seedCount) {
+                    seedCount.textContent = localStorage.getItem('nirdSeeds') || '0';
+                }
+                
+                // Mettre à jour le grade
+                updateUserRank();
+                
+                // Mettre à jour la progression globale
+                updateGlobalProgress();
+                
+                // Vérifier les chapitres débloqués
+                for (let i = 2; i <= 4; i++) {
+                    if (localStorage.getItem(`chapter${i}Unlocked`) === 'true') {
+                        const btn = document.getElementById(`chap${i}Btn`);
+                        if (btn) {
+                            btn.classList.remove('locked');
+                        }
+                    }
+                }
+            }
+            
+            // Événements du scanner (simulation avec clics)
+            devices.forEach(device => {
+                device.addEventListener('click', function() {
+                    scanDevice(this);
+                });
+                
+                // Double-clic pour optimiser
+                device.addEventListener('dblclick', function() {
+                    if (scannedDevices.includes(this)) {
+                        optimizeDevice(this.dataset.id);
+                    }
+                });
+            });
+            
+            // Événements des boutons
+            optimizeAllBtn.addEventListener('click', optimizeAllDevices);
+            resetScanBtn.addEventListener('click', resetScan);
+            validateChallengeBtn.addEventListener('click', validateChallenge);
+            
+            // Événement du bouton de sauvegarde
+            document.getElementById('saveProgressBtn').addEventListener('click', function() {
+                // Sauvegarder l'état actuel
+                const progressData = {
+                    scannedDevices: scannedDevices.map(d => d.dataset.id),
+                    optimizedDevices: optimizedDevices,
+                    seeds: localStorage.getItem('nirdSeeds') || '0'
+                };
+                
+                localStorage.setItem('chapter1Progress', JSON.stringify(progressData));
+                
+                // Animation de confirmation
+                this.innerHTML = '<i class="fas fa-check"></i> Sauvegardé !';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-save"></i> Sauvegarder';
+                }, 2000);
+            });
+            
+            // Charger la progression sauvegardée
+            const savedProgress = localStorage.getItem('chapter1Progress');
+            if (savedProgress) {
+                try {
+                    const progressData = JSON.parse(savedProgress);
+                    
+                    // Restaurer les appareils scannés
+                    progressData.scannedDevices.forEach(deviceId => {
+                        const device = document.querySelector(`.device[data-id="${deviceId}"]`);
+                        if (device) {
+                            scanDevice(device);
+                        }
+                    });
+                    
+                    // Restaurer les appareils optimisés
+                    progressData.optimizedDevices.forEach(deviceId => {
+                        optimizeDevice(deviceId);
+                    });
+                } catch (e) {
+                    console.error('Erreur lors du chargement de la progression:', e);
+                }
+            }
+            
+            // Initialiser les résultats
+            updateResults();
+        });
+    </script>
+</body>
+</html>

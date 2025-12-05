@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 3 : L'Archipel des Solutions | NIRD</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chapters.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header>
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-leaf logo-icon"></i>
+                    <h1>NIRD</h1>
+                </a>
+            </div>
+            <p class="tagline">Chapitre 3 : L'Archipel des Solutions</p>
+            
+            <!-- Barre de progression globale -->
+            <div class="global-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="globalProgressFill"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="progressPercentage">0%</span>
+                    <span>• Grade: <span id="userRank">Apprenti Éconumérique</span></span>
+                    <span>• Graines: <span id="seedCount">0</span> <i class="fas fa-seedling"></i></span>
+                </div>
+            </div>
+            
+            <!-- Navigation principale -->
+            <nav class="main-nav">
+                <a href="index.html" class="nav-btn">
+                    <i class="fas fa-home"></i> Accueil
+                </a>
+                <a href="chapitre1.html" class="nav-btn">
+                    <i class="fas fa-bolt"></i> Chapitre 1
+                </a>
+                <a href="chapitre2.html" class="nav-btn">
+                    <i class="fas fa-tools"></i> Chapitre 2
+                </a>
+                <a href="chapitre3.html" class="nav-btn active">
+                    <i class="fas fa-map"></i> Chapitre 3
+                </a>
+                <a href="chapitre4.html" class="nav-btn locked" id="chap4Btn">
+                    <i class="fas fa-users"></i> Chapitre 4
+                </a>
+                <a href="communaute.html" class="nav-btn">
+                    <i class="fas fa-globe"></i> Communauté
+                </a>
+            </nav>
+        </header>
+
+        <!-- Contenu du chapitre 3 -->
+        <main class="chapter-content">
+            <h1 class="chapter-title">L'Archipel des Solutions</h1>
+            <p class="chapter-subtitle">Navigue entre les îles de la transition numérique et choisis tes missions</p>
+            
+            <!-- Introduction narrative -->
+            <div class="narrative">
+                <p>Devant toi s'étend une carte interactive de l'Archipel NIRD. Chaque île représente un domaine d'action pour la transition numérique écoresponsable.</p>
+                <p>Un message apparaît : <em>"L'Archipel attend tes décisions. Chaque choix que tu feras impactera l'écosystème numérique de ton établissement."</em></p>
+            </div>
+            
+            <!-- Carte interactive de l'Archipel -->
+            <div class="archipelago-game">
+                <h2><i class="fas fa-map"></i> Carte de l'Archipel NIRD</h2>
+                <p>Explore les îles et complète les missions pour débloquer de nouvelles solutions</p>
+                
+                <div class="archipelago-container">
+                    <div class="archipelago-map" id="archipelagoMap">
+                        <!-- Îles positionnées avec CSS -->
+                        <div class="island" data-island="reemploi" style="top: 20%; left: 15%;">
+                            <div class="island-shape"></div>
+                            <div class="island-label">Île du Réemploi</div>
+                        </div>
+                        <div class="island" data-island="logiciels" style="top: 40%; left: 70%;">
+                            <div class="island-shape"></div>
+                            <div class="island-label">Île des Logiciels Libres</div>
+                        </div>
+                        <div class="island" data-island="mutualisation" style="top: 65%; left: 25%;">
+                            <div class="island-shape"></div>
+                            <div class="island-label">Île de la Mutualisation</div>
+                        </div>
+                        <div class="island" data-island="formation" style="top: 75%; left: 75%;">
+                            <div class="island-shape"></div>
+                            <div class="island-label">Île de la Formation</div>
+                        </div>
+                        <div class="island" data-island="gouvernance" style="top: 45%; left: 40%;">
+                            <div class="island-shape"></div>
+                            <div class="island-label">Île de la Gouvernance</div>
+                        </div>
+                        
+                        <!-- Navire du joueur -->
+                        <div class="player-ship" id="playerShip" style="top: 20%; left: 15%;">
+                            <i class="fas fa-ship"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="mission-panel" id="missionPanel">
+                        <div class="mission-header">
+                            <h3 id="currentIslandName">Sélectionne une île</h3>
+                            <div class="mission-status">
+                                <span class="status-dot"></span>
+                                <span id="missionStatus">En attente</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mission-description" id="missionDescription">
+                            <p>Navigue vers une île en cliquant dessus pour découvrir ses missions.</p>
+                        </div>
+                        
+                        <div class="mission-options" id="missionOptions">
+                            <!-- Les options de mission seront injectées ici -->
+                        </div>
+                        
+                        <div class="mission-results" id="missionResults">
+                            <!-- Les résultats seront affichés ici -->
+                        </div>
+                        
+                        <div class="mission-controls">
+                            <button class="action-btn small" id="startMissionBtn" disabled>
+                                <i class="fas fa-play"></i> Démarrer la mission
+                            </button>
+                            <button class="action-btn small secondary" id="travelBtn">
+                                <i class="fas fa-ship"></i> Naviguer vers cette île
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tableau des impacts -->
+            <div class="impact-dashboard">
+                <h2><i class="fas fa-chart-line"></i> Tableau de Bord des Impacts</h2>
+                
+                <div class="impact-metrics">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <i class="fas fa-users"></i>
+                            <h3>Inclusion</h3>
+                        </div>
+                        <div class="metric-value" id="inclusionMetric">0%</div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="inclusionBar" style="width: 0%;"></div>
+                        </div>
+                        <p class="metric-desc">Accès équitable aux ressources numériques</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <i class="fas fa-balance-scale"></i>
+                            <h3>Responsabilité</h3>
+                        </div>
+                        <div class="metric-value" id="responsibilityMetric">0%</div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="responsibilityBar" style="width: 0%;"></div>
+                        </div>
+                        <p class="metric-desc">Usage conscient et éthique du numérique</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <i class="fas fa-leaf"></i>
+                            <h3>Durabilité</h3>
+                        </div>
+                        <div class="metric-value" id="sustainabilityMetric">0%</div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="sustainabilityBar" style="width: 0%;"></div>
+                        </div>
+                        <p class="metric-desc">Réduction de l'impact environnemental</p>
+                    </div>
+                </div>
+                
+                <div class="impact-log">
+                    <h3>Journal de tes actions</h3>
+                    <div class="log-entries" id="impactLog">
+                        <!-- Les entrées de journal seront ajoutées ici -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scénarios décisionnels -->
+            <div class="decision-scenarios">
+                <h2><i class="fas fa-crossroads"></i> Scénarios Décisionnels</h2>
+                <p>Fais face à des situations réelles et prends les décisions qui orienteront la transition numérique</p>
+                
+                <div class="scenario active" id="scenario1">
+                    <h3>Scénario : Le serveur énergivore</h3>
+                    <p>Le serveur principal de l'école a 8 ans. Il consomme 500W en permanence et commence à montrer des signes de faiblesse. Le budget annuel pour le numérique est limité.</p>
+                    
+                    <div class="decision-options">
+                        <div class="decision-option">
+                            <input type="radio" name="scenario1" id="option1a" value="replace">
+                            <label for="option1a">
+                                <strong>Acheter un nouveau serveur performant</strong>
+                                <p>Coût : 3000€ • Consommation : 300W • Impact inclusion : +10% • Impact durabilité : -5%</p>
+                            </label>
+                        </div>
+                        
+                        <div class="decision-option">
+                            <input type="radio" name="scenario1" id="option1b" value="virtualize">
+                            <label for="option1b">
+                                <strong>Virtualiser sur du matériel reconditionné</strong>
+                                <p>Coût : 800€ • Consommation : 150W • Impact inclusion : +15% • Impact durabilité : +20%</p>
+                            </label>
+                        </div>
+                        
+                        <div class="decision-option">
+                            <input type="radio" name="scenario1" id="option1c" value="cloud">
+                            <label for="option1c">
+                                <strong>Migrer vers un cloud éducatif mutualisé</strong>
+                                <p>Coût : 1200€/an • Consommation : 50W (local) • Impact inclusion : +25% • Impact responsabilité : -10%</p>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="action-btn small" id="validateScenario1Btn">
+                        <i class="fas fa-check"></i> Valider cette décision
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigation entre chapitres -->
+            <div class="chapter-nav">
+                <a href="chapitre2.html" class="prev-chapter">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Chapitre 2 : La Forge des Communs</span>
+                </a>
+                
+                <div class="chapter-completion">
+                    <p>Progression du chapitre : <span id="chapterProgress">0%</span></p>
+                    <div class="mini-progress-bar">
+                        <div class="mini-progress-fill" id="chapterProgressFill"></div>
+                    </div>
+                </div>
+                
+                <a href="chapitre4.html" class="next-chapter locked" id="nextChapterBtn">
+                    <span>Chapitre 4 : La Conquête Collaborative</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+
+        <!-- Pied de page -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NIRD - Chapitre 3</h4>
+                    <p>L'Archipel des Solutions</p>
+                    <p>Objectif : Planifier une transition numérique équilibrée</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Conseil du chapitre</h4>
+                    <p>Une bonne décision numérique équilibre toujours les 3 piliers : Inclusion, Responsabilité, Durabilité.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Suis ta progression</h4>
+                    <div class="progress-save">
+                        <button class="save-btn" id="saveProgressBtn">
+                            <i class="fas fa-save"></i> Sauvegarder
+                        </button>
+                        <p class="auto-save">Progression sauvegardée automatiquement</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 NIRD - L'Éveil Numérique | Conçu avec sobriété numérique</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+// Script spécifique au chapitre 3
+    <script>
+// Script spécifique au chapitre 3
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialiser la progression
+    loadProgression();
+    
+    // Vérifier si le chapitre est débloqué
+    if (localStorage.getItem('chapter3Unlocked') !== 'true') {
+        alert('Tu dois d\'abord terminer le chapitre 2 !');
+        window.location.href = 'chapitre2.html';
+    }
+    
+    // Variables du jeu (simplifiées)
+    let currentIsland = null;
+    let playerPosition = { x: 15, y: 20 };
+    
+    // Éléments du DOM
+    const playerShip = document.getElementById('playerShip');
+    const missionPanel = document.getElementById('missionPanel');
+    const currentIslandName = document.getElementById('currentIslandName');
+    const missionDescription = document.getElementById('missionDescription');
+    const missionOptions = document.getElementById('missionOptions');
+    const missionResults = document.getElementById('missionResults');
+    const startMissionBtn = document.getElementById('startMissionBtn');
+    const travelBtn = document.getElementById('travelBtn');
+    const impactLog = document.getElementById('impactLog');
+    
+    // Fonction pour charger la progression
+    function loadProgression() {
+        // Charger les graines
+        const seedCount = document.getElementById('seedCount');
+        if (seedCount) {
+            seedCount.textContent = localStorage.getItem('nirdSeeds') || '0';
+        }
+        
+        // Mettre à jour le grade
+        updateUserRank();
+        
+        // Mettre à jour la progression globale
+        updateGlobalProgress();
+    }
+    
+    // Fonction pour mettre à jour le grade
+    function updateUserRank() {
+        const userRank = document.getElementById('userRank');
+        let seeds = parseInt(localStorage.getItem('nirdSeeds') || '0');
+        
+        let rank = "Apprenti Éconumérique";
+        if (seeds >= 50) rank = "Bricoleur des Communs";
+        if (seeds >= 100) rank = "Ambassadeur Libre";
+        if (seeds >= 200) rank = "Architecte de la Transition";
+        if (seeds >= 500) rank = "Architecte des Solutions";
+        
+        if (userRank) {
+            userRank.textContent = rank;
+        }
+    }
+    
+    // Fonction pour mettre à jour la progression globale
+    function updateGlobalProgress() {
+        const progressFill = document.getElementById('globalProgressFill');
+        const progressPercentage = document.getElementById('progressPercentage');
+        
+        if (progressFill && progressPercentage) {
+            // Vérifier si le chapitre 3 est complété
+            const chapter3Completed = localStorage.getItem('chapter3Completed') === 'true';
+            const progress = chapter3Completed ? 75 : 50; // 75% si chapitre 3 terminé, sinon 50%
+            
+            progressFill.style.width = `${progress}%`;
+            progressPercentage.textContent = `${progress}%`;
+        }
+    }
+    
+    // Fonction pour ajouter des graines
+    function addSeeds(amount) {
+        let seeds = parseInt(localStorage.getItem('nirdSeeds') || '0');
+        seeds += amount;
+        localStorage.setItem('nirdSeeds', seeds.toString());
+        
+        // Mettre à jour l'affichage
+        const seedCount = document.getElementById('seedCount');
+        if (seedCount) {
+            seedCount.textContent = seeds;
+        }
+        
+        // Mettre à jour le grade
+        updateUserRank();
+    }
+    
+    // Afficher les missions d'une île (version simplifiée)
+    function showIslandMissions(islandId) {
+        currentIsland = islandId;
+        
+        const islandNames = {
+            reemploi: "Île du Réemploi",
+            logiciels: "Île des Logiciels Libres",
+            mutualisation: "Île de la Mutualisation",
+            formation: "Île de la Formation",
+            gouvernance: "Île de la Gouvernance"
+        };
+        
+        const islandDescriptions = {
+            reemploi: "Organise une collecte et un atelier de reconditionnement d'équipements informatiques.",
+            logiciels: "Migre des postes informatiques vers des solutions logicielles libres et ouvertes.",
+            mutualisation: "Crée et partage des ressources éducatives libres avec d'autres établissements.",
+            formation: "Forme les équipes éducatives et les élèves aux enjeux du numérique responsable.",
+            gouvernance: "Élabore une politique numérique écoresponsable pour ton établissement."
+        };
+        
+        // Mettre à jour le panneau des missions
+        currentIslandName.textContent = islandNames[islandId] || "Île inconnue";
+        missionDescription.textContent = islandDescriptions[islandId] || "Description non disponible";
+        
+        // Générer un message simple
+        missionOptions.innerHTML = `
+            <div class="mission-option">
+                <div class="mission-option-header">
+                    <h4>Explore cette île</h4>
+                    <span class="difficulty">Difficulté: ★☆☆</span>
+                </div>
+                <p>Clique sur "Naviguer vers cette île" pour explorer ${islandNames[islandId]}.</p>
+                <div class="mission-rewards">
+                    <span><i class="fas fa-seedling"></i> +10 graines</span>
+                    <span><i class="fas fa-users"></i> Inclusion +5%</span>
+                </div>
+                <div class="mission-status">
+                    <i class="fas fa-compass"></i> Île disponible
+                </div>
+            </div>
+        `;
+        
+        // Réinitialiser les résultats
+        missionResults.innerHTML = '';
+        
+        // Mettre à jour le bouton de voyage
+        updateTravelButton();
+    }
+    
+    // Mettre à jour le bouton de voyage
+    function updateTravelButton() {
+        if (currentIsland) {
+            const islandPositions = {
+                reemploi: { x: 15, y: 20 },
+                logiciels: { x: 70, y: 40 },
+                mutualisation: { x: 25, y: 65 },
+                formation: { x: 75, y: 75 },
+                gouvernance: { x: 40, y: 45 }
+            };
+            
+            const currentPos = islandPositions[currentIsland];
+            const distance = Math.sqrt(
+                Math.pow(currentPos.x - playerPosition.x, 2) + 
+                Math.pow(currentPos.y - playerPosition.y, 2)
+            );
+            
+            travelBtn.disabled = distance < 5;
+        }
+    }
+    
+    // Naviguer vers une île
+    function travelToIsland(islandId) {
+        const islandPositions = {
+            reemploi: { x: 15, y: 20 },
+            logiciels: { x: 70, y: 40 },
+            mutualisation: { x: 25, y: 65 },
+            formation: { x: 75, y: 75 },
+            gouvernance: { x: 40, y: 45 }
+        };
+        
+        const targetPosition = islandPositions[islandId];
+        if (!targetPosition) return;
+        
+        // Animation de voyage
+        travelBtn.disabled = true;
+        travelBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Navigation en cours...';
+        
+        // Animation du navire
+        playerShip.style.transition = 'left 2s ease, top 2s ease';
+        playerPosition = targetPosition;
+        playerShip.style.left = `${playerPosition.x}%`;
+        playerShip.style.top = `${playerPosition.y}%`;
+        
+        // Après l'animation
+        setTimeout(() => {
+            playerShip.style.transition = '';
+            travelBtn.disabled = false;
+            travelBtn.innerHTML = '<i class="fas fa-ship"></i> Naviguer vers cette île';
+            
+            // Ajouter des graines
+            addSeeds(10);
+            
+            // Afficher un message
+            missionResults.innerHTML = `
+                <div class="mission-completed">
+                    <i class="fas fa-flag-checkered"></i>
+                    <h4>Navigation réussie !</h4>
+                    <p>Tu es arrivé à destination. +10 graines !</p>
+                </div>
+            `;
+        }, 2000);
+    }
+    
+    // ★★★★★★ FONCTION PRINCIPALE POUR REMPLIR LA BARRE ★★★★★★
+    function setupDecisionScenarios() {
+        document.getElementById('validateScenario1Btn').addEventListener('click', function() {
+            const selectedOption = document.querySelector('input[name="scenario1"]:checked');
+            
+            if (!selectedOption) {
+                alert('Sélectionne une option avant de valider !');
+                return;
+            }
+            
+            // Désactiver le bouton
+            this.disabled = true;
+            this.innerHTML = '<i class="fas fa-check"></i> Décision validée !';
+            this.style.backgroundColor = '#2ecc71';
+            this.style.color = '#0f1724';
+            
+            // ★ 1. REMPLIR LA BARRE DE PROGRESSION DU CHAPITRE À 100% ★
+            const chapterProgressFill = document.getElementById('chapterProgressFill');
+            const chapterProgressText = document.getElementById('chapterProgress');
+            
+            chapterProgressFill.style.width = '100%';
+            chapterProgressFill.style.transition = 'width 1.5s ease-in-out';
+            chapterProgressText.textContent = '100%';
+            
+            // ★ 2. METTRE LA PROGRESSION GLOBALE À 75% ★
+            const globalProgressFill = document.getElementById('globalProgressFill');
+            const progressPercentage = document.getElementById('progressPercentage');
+            
+            globalProgressFill.style.width = '75%';
+            globalProgressFill.style.transition = 'width 1.5s ease-in-out';
+            progressPercentage.textContent = '75%';
+            
+            // ★ 3. DÉBLOQUER LE CHAPITRE 4 ★
+            localStorage.setItem('chapter4Unlocked', 'true');
+            localStorage.setItem('chapter3Completed', 'true');
+            
+            const nextChapterBtn = document.getElementById('nextChapterBtn');
+            if (nextChapterBtn) {
+                nextChapterBtn.classList.remove('locked');
+                nextChapterBtn.style.backgroundColor = '#2ecc71';
+                nextChapterBtn.style.color = '#0f1724';
+                nextChapterBtn.innerHTML = '<span>Chapitre 4 : La Conquête Collaborative</span><i class="fas fa-arrow-right"></i>';
+                
+                // Animation
+                nextChapterBtn.style.animation = 'pulse 1.5s infinite';
+            }
+            
+            // ★ 4. AJOUTER DES GRAINES ★
+            addSeeds(100);
+            
+            // ★ 5. METTRE À JOUR LE GRADE ★
+            const userRank = document.getElementById('userRank');
+            userRank.textContent = 'Architecte des Solutions';
+            
+            // ★ 6. METTRE LES MÉTRIQUES D'IMPACT À 100% (optionnel) ★
+            document.getElementById('inclusionBar').style.width = '100%';
+            document.getElementById('responsibilityBar').style.width = '100%';
+            document.getElementById('sustainabilityBar').style.width = '100%';
+            
+            document.getElementById('inclusionMetric').textContent = '100%';
+            document.getElementById('responsibilityMetric').textContent = '100%';
+            document.getElementById('sustainabilityMetric').textContent = '100%';
+            
+            // ★ 7. AJOUTER UN MESSAGE DANS LE JOURNAL ★
+            const impactLog = document.getElementById('impactLog');
+            if (impactLog) {
+                const logEntry = document.createElement('div');
+                logEntry.className = 'log-entry log-success';
+                logEntry.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - Décision validée ! Le chapitre 3 est complété à 100%.</span>
+                `;
+                impactLog.prepend(logEntry);
+            }
+            
+            // ★ 8. AFFICHER UN MESSAGE DE SUCCÈS ★
+            alert('FÉLICITATIONS ! 🎉\n\nLe chapitre 3 est maintenant terminé à 100%.\n• +100 graines\n• Grade: Architecte des Solutions\n• Chapitre 4 débloqué !');
+            
+            // ★ 9. SAUVEGARDER LA PROGRESSION ★
+            localStorage.setItem('chapter3Progress', '100');
+        });
+    }
+    
+    // Ajouter un style CSS pour l'animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .mini-progress-fill, .progress-fill, .metric-fill {
+            transition: width 1.5s ease-in-out !important;
+        }
+        
+        .next-chapter.unlocked {
+            background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+            color: white !important;
+            border: none !important;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Initialiser la page
+    function initPage() {
+        // Configurer les événements des îles
+        document.querySelectorAll('.island').forEach(island => {
+            island.addEventListener('click', function() {
+                const islandId = this.dataset.island;
+                showIslandMissions(islandId);
+            });
+        });
+        
+        // Configurer le bouton de voyage
+        travelBtn.addEventListener('click', function() {
+            if (currentIsland && !this.disabled) {
+                travelToIsland(currentIsland);
+            }
+        });
+        
+        // Configurer le bouton de démarrage de mission (désactivé dans cette version simplifiée)
+        startMissionBtn.disabled = true;
+        startMissionBtn.innerHTML = '<i class="fas fa-play"></i> Missions en développement';
+        
+        // Configurer les scénarios décisionnels
+        setupDecisionScenarios();
+        
+        // Configurer le bouton de sauvegarde
+        document.getElementById('saveProgressBtn').addEventListener('click', function() {
+            localStorage.setItem('chapter3State', JSON.stringify({
+                playerPosition,
+                timestamp: new Date().toISOString()
+            }));
+            this.innerHTML = '<i class="fas fa-check"></i> Sauvegardé !';
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-save"></i> Sauvegarder';
+            }, 2000);
+        });
+        
+        // Afficher les missions de l'île initiale
+        showIslandMissions('reemploi');
+        
+        // Ajouter un message initial au journal
+        if (impactLog) {
+            const initialEntry = document.createElement('div');
+            initialEntry.className = 'log-entry log-info';
+            initialEntry.innerHTML = `
+                <i class="fas fa-info-circle"></i>
+                <span>Bienvenue dans l'Archipel des Solutions ! Prends une décision pour compléter le chapitre.</span>
+            `;
+            impactLog.appendChild(initialEntry);
+        }
+        
+        // Vérifier si le chapitre est déjà complété
+        if (localStorage.getItem('chapter3Completed') === 'true') {
+            // Si déjà complété, mettre les barres à 100%
+            document.getElementById('chapterProgressFill').style.width = '100%';
+            document.getElementById('chapterProgress').textContent = '100%';
+            document.getElementById('globalProgressFill').style.width = '75%';
+            document.getElementById('progressPercentage').textContent = '75%';
+            document.getElementById('nextChapterBtn').classList.remove('locked');
+            
+            // Désactiver le bouton de validation
+            document.getElementById('validateScenario1Btn').disabled = true;
+            document.getElementById('validateScenario1Btn').innerHTML = '<i class="fas fa-check"></i> Décision déjà validée';
+        }
+    }
+    
+    // Démarrer l'initialisation
+    initPage();
+});
+
+
+// Ajouter les styles CSS pour le message de complétion
+(function() {
+    const style = document.createElement('style');
+    style.textContent = `
+        .completion-message {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(241, 196, 15, 0.2));
+            border: 2px solid var(--nird-yellow);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+        
+        .completion-message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .completion-content i {
+            font-size: 3rem;
+            color: var(--nird-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .completion-content h3 {
+            color: var(--nird-yellow);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .completion-rewards {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+        
+        .completion-rewards p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            color: var(--nird-light);
+        }
+        
+        .completion-rewards p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .completion-rewards i {
+            font-size: 1.2rem;
+            color: var(--nird-green);
+        }
+        
+        /* Animation pour le bouton du chapitre suivant */
+        .next-chapter.pulse {
+            animation: pulse-glow 1.5s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(46, 204, 113, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+            }
+        }
+    `;
+    document.head.appendChild(style);
+})();
+    </script>
+    
+    <style>
+        /* Styles spécifiques au chapitre 3 */
+        .archipelago-game {
+            margin: 2rem 0;
+        }
+        
+        .archipelago-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        @media (max-width: 900px) {
+            .archipelago-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .archipelago-map {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(to bottom, #1a2a6c, #2a4b8c);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid rgba(52, 152, 219, 0.5);
+        }
+        
+        .island {
+            position: absolute;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .island:hover {
+            transform: scale(1.1);
+        }
+        
+        .island-shape {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(to bottom, #27ae60, #2ecc71);
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .island-label {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 10px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .island:hover .island-label {
+            opacity: 1;
+        }
+        
+        .player-ship {
+            position: absolute;
+            font-size: 2rem;
+            color: var(--nird-yellow);
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            transition: left 2s ease, top 2s ease;
+        }
+        
+        .mission-panel {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .mission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .mission-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--nird-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .mission-options {
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+        
+        .mission-option {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .mission-option.completed {
+            border-color: var(--nird-green);
+            opacity: 0.7;
+        }
+        
+        .mission-option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .difficulty {
+            font-size: 0.8rem;
+            color: var(--nird-yellow);
+        }
+        
+        .mission-rewards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+        }
+        
+        .mission-rewards span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .mission-status {
+            text-align: center;
+            color: var(--nird-green);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        .select-mission-btn {
+            width: 100%;
+            background-color: rgba(52, 152, 219, 0.2);
+            color: var(--nird-blue);
+            border: none;
+            padding: 0.7rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .select-mission-btn:hover {
+            background-color: rgba(52, 152, 219, 0.4);
+        }
+        
+        .mission-results {
+            margin: 1rem 0;
+            min-height: 100px;
+        }
+        
+        .mission-selected, .mission-in-progress, .mission-completed {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        .mission-selected {
+            background-color: rgba(241, 196, 15, 0.1);
+            border: 1px solid rgba(241, 196, 15, 0.3);
+        }
+        
+        .mission-in-progress {
+            background-color: rgba(52, 152, 219, 0.1);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+        
+        .mission-completed {
+            background-color: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--nird-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .mission-rewards-earned p {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 0.5rem 0;
+        }
+        
+        .mission-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .action-btn.small {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Tableau de bord des impacts */
+        .impact-dashboard {
+            margin: 2rem 0;
+        }
+        
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .metric-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        
+        .metric-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .metric-header i {
+            font-size: 1.5rem;
+        }
+        
+        .metric-header h3 {
+            font-size: 1.2rem;
+            color: var(--nird-light);
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .metric-bar {
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .metric-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
+        
+        #inclusionBar { background: linear-gradient(90deg, var(--nird-blue), #3498db); }
+        #responsibilityBar { background: linear-gradient(90deg, var(--nird-purple), #9b59b6); }
+        #sustainabilityBar { background: linear-gradient(90deg, var(--nird-green), #2ecc71); }
+        
+        .metric-desc {
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+            text-align: center;
+        }
+        
+        .impact-log {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .log-entries {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+        
+        .log-entry {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+        
+        .log-info i { color: var(--nird-blue); }
+        .log-success i { color: var(--nird-green); }
+        .log-warning i { color: var(--nird-yellow); }
+        
+        /* Scénarios décisionnels */
+        .decision-scenarios {
+            margin: 2rem 0;
+        }
+        
+        .scenario {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .decision-options {
+            margin: 1.5rem 0;
+        }
+        
+        .decision-option {
+            margin-bottom: 1rem;
+        }
+        
+        .decision-option input[type="radio"] {
+            display: none;
+        }
+        
+        .decision-option label {
+            display: block;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .decision-option label:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(52, 152, 219, 0.3);
+        }
+        
+        .decision-option input[type="radio"]:checked + label {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-color: var(--nird-blue);
+        }
+        
+        .decision-option label strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--nird-light);
+        }
+        
+        .decision-option label p {
+            font-size: 0.9rem;
+            color: var(--nird-gray);
+            margin: 0;
+        }
+    </style>
+</body>
+</html>

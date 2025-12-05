@@ -1,0 +1,818 @@
+/* Styles spécifiques aux pages de chapitres */
+
+/* Mini-jeux */
+.mini-game {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mini-game h2 {
+    color: var(--nird-yellow);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.game-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 1.5rem 0;
+}
+
+@media (max-width: 900px) {
+    .game-area {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Scanner énergétique */
+.scanner-container {
+    position: relative;
+    height: 400px;
+    background-color: rgba(26, 26, 46, 0.7);
+    border-radius: 10px;
+    border: 2px dashed rgba(46, 204, 113, 0.3);
+    overflow: hidden;
+}
+
+.scanner {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 3px solid var(--nird-green);
+    border-radius: 50%;
+    background-color: rgba(46, 204, 113, 0.2);
+    pointer-events: none;
+    z-index: 10;
+    animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+    0% { 
+        top: 0;
+        left: 0;
+        opacity: 0.7;
+    }
+    25% { 
+        top: 0;
+        left: calc(100% - 100px);
+        opacity: 1;
+    }
+    50% { 
+        top: calc(100% - 100px);
+        left: calc(100% - 100px);
+        opacity: 0.7;
+    }
+    75% { 
+        top: calc(100% - 100px);
+        left: 0;
+        opacity: 1;
+    }
+    100% { 
+        top: 0;
+        left: 0;
+        opacity: 0.7;
+    }
+}
+
+.device {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-color: rgba(52, 152, 219, 0.2);
+    border: 2px solid var(--nird-blue);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 5;
+}
+
+.device:hover {
+    transform: scale(1.1);
+    background-color: rgba(52, 152, 219, 0.4);
+}
+
+.device.scanned {
+    animation: scan-pulse 0.5s ease;
+}
+
+.device.scanned-permanent {
+    border-color: var(--nird-yellow);
+    background-color: rgba(241, 196, 15, 0.2);
+}
+
+.device.optimized {
+    border-color: var(--nird-green);
+    background-color: rgba(46, 204, 113, 0.3);
+}
+
+@keyframes scan-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.device i {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.device-name {
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+/* Positionnement des appareils */
+.device[data-id="1"] { top: 20%; left: 10%; }
+.device[data-id="2"] { top: 60%; left: 20%; }
+.device[data-id="3"] { top: 30%; left: 70%; }
+.device[data-id="4"] { top: 70%; left: 60%; }
+.device[data-id="5"] { top: 40%; left: 40%; }
+
+/* Résultats du scanner */
+.scanner-results {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.scanner-results h3 {
+    color: var(--nird-blue);
+    margin-bottom: 1rem;
+}
+
+.results-container {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 1.5rem;
+}
+
+.result-item {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    border-left: 3px solid var(--nird-blue);
+}
+
+.result-item.optimized {
+    border-left-color: var(--nird-green);
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.5rem;
+}
+
+.result-header i {
+    font-size: 1.2rem;
+    color: var(--nird-blue);
+}
+
+.result-header h4 {
+    font-size: 1rem;
+    flex: 1;
+    color: var(--nird-light);
+}
+
+.status {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.status.optimized {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: var(--nird-green);
+}
+
+.status.not-optimized {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: var(--nird-red);
+}
+
+.result-details {
+    font-size: 0.9rem;
+    color: var(--nird-gray);
+}
+
+.energy-before {
+    color: var(--nird-red);
+    font-weight: 600;
+}
+
+.energy-after {
+    color: var(--nird-green);
+    font-weight: 600;
+}
+
+.energy-saving {
+    color: var(--nird-yellow);
+    font-weight: 600;
+}
+
+.energy-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+    .energy-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stat-box {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.stat-box h4 {
+    font-size: 0.9rem;
+    color: var(--nird-gray);
+    margin-bottom: 0.5rem;
+}
+
+.stat-box .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--nird-green);
+}
+
+.game-controls {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.action-btn.secondary {
+    background: linear-gradient(135deg, var(--nird-gray), var(--nird-dark));
+    color: var(--nird-light);
+}
+
+/* Tableau comparatif */
+.comparison-table {
+    margin: 2rem 0;
+    overflow-x: auto;
+}
+
+.comparison-table h2 {
+    color: var(--nird-purple);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background-color: rgba(52, 152, 219, 0.2);
+}
+
+th {
+    padding: 1rem;
+    text-align: left;
+    color: var(--nird-blue);
+    font-weight: 600;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Défis */
+.challenge {
+    background-color: rgba(155, 89, 182, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid rgba(155, 89, 182, 0.3);
+}
+
+.challenge h2 {
+    color: var(--nird-purple);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.challenge-options {
+    margin: 1.5rem 0;
+}
+
+.challenge-option {
+    margin-bottom: 1rem;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.challenge-option:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.challenge-option input[type="checkbox"] {
+    display: none;
+}
+
+.challenge-option label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.challenge-option i {
+    color: var(--nird-purple);
+    font-size: 1.2rem;
+}
+
+.challenge-option input[type="checkbox"]:checked + label {
+    color: var(--nird-green);
+}
+
+.challenge-option input[type="checkbox"]:checked + label i {
+    color: var(--nird-green);
+}
+
+/* Progression du chapitre */
+.chapter-completion {
+    text-align: center;
+}
+
+.mini-progress-bar {
+    width: 200px;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0.5rem auto;
+}
+
+.mini-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--nird-green), var(--nird-blue));
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+/* Messages de succès */
+.success-message {
+    background-color: rgba(46, 204, 113, 0.2);
+    border: 1px solid var(--nird-green);
+    color: var(--nird-green);
+    padding: 1rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1rem 0;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Récits narratifs */
+.narrative {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border-left: 4px solid var(--nird-green);
+    font-style: italic;
+}
+
+.narrative p {
+    margin-bottom: 1rem;
+}
+
+.narrative p:last-child {
+    margin-bottom: 0;
+}
+
+/* Page d'introduction spécifique */
+.intro-page .mission-brief {
+    margin: 3rem 0;
+}
+
+.first-action {
+    text-align: center;
+    padding: 2rem;
+    background-color: rgba(46, 204, 113, 0.1);
+    border-radius: 15px;
+    margin: 2rem 0;
+}
+
+.first-action h3 {
+    color: var(--nird-green);
+    margin-bottom: 1rem;
+}
+
+/* Styles pour les mini-jeux des chapitres 2-4 */
+
+/* Chapitre 2 - Atelier de reconditionnement */
+.workshop-area {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+.component-bench {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.components-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.component {
+    background-color: rgba(52, 152, 219, 0.2);
+    border: 2px solid var(--nird-blue);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    cursor: grab;
+    transition: all 0.3s ease;
+}
+
+.component:hover {
+    transform: translateY(-5px);
+    background-color: rgba(52, 152, 219, 0.3);
+}
+
+.component i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--nird-blue);
+}
+
+.assembly-area {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.workstation {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.workstation-slot {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.workstation-slot.filled {
+    border-color: var(--nird-green);
+    background-color: rgba(46, 204, 113, 0.1);
+}
+
+.slot-label {
+    font-size: 0.8rem;
+    color: var(--nird-gray);
+    margin-bottom: 0.5rem;
+}
+
+.slot-content {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.workstation-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.stat-bar {
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.stat-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--nird-green), var(--nird-blue));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+/* Chapitre 3 - Gestion des ressources */
+.resource-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.resource-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.resource-icon {
+    font-size: 2rem;
+    color: var(--nird-yellow);
+}
+
+.resource-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--nird-light);
+}
+
+.resource-label {
+    font-size: 0.9rem;
+    color: var(--nird-gray);
+}
+
+/* Chapitre 4 - Éditeur de plan */
+.plan-editor {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.plan-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.plan-section:last-child {
+    border-bottom: none;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.section-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.phase-list {
+    margin-left: 1.5rem;
+}
+
+.phase-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+}
+
+.phase-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--nird-gray);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.phase-checkbox.checked {
+    background-color: var(--nird-green);
+    border-color: var(--nird-green);
+}
+
+.phase-checkbox.checked::after {
+    content: '✓';
+    color: white;
+    display: block;
+    text-align: center;
+    line-height: 16px;
+}
+
+/* Animations générales */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Messages de feedback */
+.feedback-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(46, 204, 113, 0.9);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    z-index: 1000;
+    animation: slideInRight 0.5s ease, fadeOut 0.5s ease 2.5s forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* Badges et récompenses */
+.badge-unlocked {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, var(--nird-yellow), var(--nird-orange));
+    color: var(--nird-dark);
+    padding: 2rem;
+    border-radius: 20px;
+    z-index: 1001;
+    text-align: center;
+    animation: popIn 0.5s ease;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes popIn {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.badge-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.badge-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.badge-description {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Système de tutoriel */
+.tutorial-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(26, 26, 46, 0.9);
+    z-index: 1002;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.tutorial-step {
+    max-width: 600px;
+    background-color: var(--nird-dark);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 3px solid var(--nird-green);
+}
+
+.tutorial-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Accessibilité */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Mode sombre supplémentaire */
+@media (prefers-color-scheme: dark) {
+    .component, .workstation-slot, .mission-option {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    .school-map {
+        background-color: #2d3748;
+    }
+}
+
+/* Mode contraste élevé */
+@media (prefers-contrast: high) {
+    .nav-btn, .action-btn, .chapter-btn {
+        border-width: 2px;
+    }
+    
+    .terminal {
+        border: 3px solid var(--nird-green);
+    }
+}
